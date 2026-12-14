@@ -27,6 +27,45 @@
       "url": "https://github.com/KobyS82"
     }
   ],
+  "summary": {
+    "show": true,
+    "label": "In 30 seconds",
+    "title": "The short version",
+    "columns": [
+      {
+        "show": true,
+        "head": "Who I am",
+        "icon": "briefcase",
+        "items": [
+          { "show": true, "text": "Engineering technician at UT Austin's Applied Research Laboratories (since 2024)" },
+          { "show": true, "text": "Electrical engineering student at Austin Community College" },
+          { "show": true, "text": "Former lead technician and trainer; ran two small businesses of my own" },
+          { "show": true, "text": "Based in Round Rock, Texas" }
+        ]
+      },
+      {
+        "show": true,
+        "head": "What I do",
+        "icon": "wrench",
+        "items": [
+          { "show": true, "text": "Build and refurbish battery systems and test hardware" },
+          { "show": true, "text": "Built the inventory system my lab's engineers use" },
+          { "show": true, "text": "Build AI and automation tools on my own time, on a budget" },
+          { "show": true, "text": "Write runbooks so my tools can be fixed without me" }
+        ]
+      },
+      {
+        "show": true,
+        "head": "What I'm looking for",
+        "icon": "spark",
+        "items": [
+          { "show": true, "text": "Roles where I build the tools and automations behind the work" },
+          { "show": true, "text": "Operations, internal tools, AI workflows" }
+        ]
+      }
+    ],
+    "cta": { "show": true, "text": "Get in touch", "url": "#contact" }
+  },
   "aboutTitle": "Wrench in one hand, systems in the other",
   "about": [
     "I'm an engineering technician in Round Rock, Texas. I like two kinds of problems: the ones you solve with a multimeter and a wrench, and the ones you solve by building a better system around the work.",

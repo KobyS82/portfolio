@@ -1,0 +1,348 @@
+{
+  "_help": "ALL the site's words live in this file. Change text between the quotes and save. Every item with \"show\" can be hidden: true = on the site, false = hidden. In preview mode (\"preview\": true) hidden items still appear, greyed, so you can see them. Set preview to false before the site goes public. How-to: RUNBOOK.md. \"art\" picks the drawing on a project card: chore, auction, budget, chart, jobs, bread, jam, platformer, web. \"photo\" is the big hero background, \"portrait\" the colour photo in About (empty = none). \"keywords\" are the big words that light up above the technician list. \"motion\": \"auto\" = follow each visitor's reduce-motion setting (use this when public), \"always\" = always animate, \"off\" = never. \"icon\" picks a small picture: lab, pool, bread, box, cart, pizza, cap, battery, wrench, gauge, wave, doc, sliders, coin, spark, phone, mail, chart, shield, briefcase, clock, game, code, server.",
+  "preview": false,
+  "motion": "auto",
+  "name": "Koby Sillito",
+  "place": "Round Rock, Texas",
+  "photo": "assets/photo-hero.jpg",
+  "portrait": "assets/photo.jpg",
+  "pitch": "Engineering technician at UT Austin's Applied Research Laboratories, where I built the inventory system our engineers use. On my own time I build AI and automation tools that run on a budget, and I write them up so they can be maintained without me.",
+  "links": [
+    {
+      "show": true,
+      "label": "Email",
+      "text": "KSillitoWork@gmail.com",
+      "url": "mailto:KSillitoWork@gmail.com"
+    },
+    {
+      "show": true,
+      "label": "LinkedIn",
+      "text": "linkedin.com/in/koby-sillito",
+      "url": "https://www.linkedin.com/in/koby-sillito"
+    },
+    {
+      "show": true,
+      "label": "GitHub",
+      "text": "github.com/KobyS82",
+      "url": "https://github.com/KobyS82"
+    }
+  ],
+  "aboutTitle": "Wrench in one hand, systems in the other",
+  "about": [
+    "I'm an engineering technician in Round Rock, Texas. I like two kinds of problems: the ones you solve with a multimeter and a wrench, and the ones you solve by building a better system around the work.",
+    "Before the lab, I was a lead pool technician and trainer. I've also run my own small businesses, including a home micro-bakery where I built the online ordering site. I'm studying on the electrical engineering path at Austin Community College, and I've been project manager for the college rocketry club's competition team.",
+    "At home I build software for real everyday problems and run it on my own server. I don't use AI at work (it's a secure facility). The AI and automation projects on this site are personal ones, done on my own time."
+  ],
+  "keywords": [
+    "Technician",
+    "Builder",
+    "Automation",
+    "Home lab"
+  ],
+  "technician": {
+    "intro": "My day job is hands-on: building, maintaining and refurbishing hardware that has to work when it leaves the shop.",
+    "tiles": [
+      {
+        "show": true,
+        "title": "Battery systems",
+        "text": "I build and refurbish battery systems and take them apart for rework. I build summing boards on my own, with soldering I learned on the job, and check packs and boards with a multimeter as I go.",
+        "icon": "battery"
+      },
+      {
+        "show": true,
+        "title": "Winches and hydraulics",
+        "text": "Preventive maintenance on heavy winches, hydraulic power units and reel machines, including the schedules and the paperwork.",
+        "icon": "wrench"
+      },
+      {
+        "show": true,
+        "title": "Pressure vessels",
+        "text": "I disassemble, inspect, refurbish and reassemble pressure vessels used in test and deployment work.",
+        "icon": "gauge"
+      },
+      {
+        "show": true,
+        "title": "Sea-test prep",
+        "text": "I prepare and stage mechanical and electrical hardware before sea tests, and refurbish it when it comes back.",
+        "icon": "wave"
+      },
+      {
+        "show": true,
+        "title": "Inventory system",
+        "text": "I built and maintain the inventory system our engineers and technicians use. It tracks equipment across storage areas and gear going to or coming back from tests, and now individual parts, so people find things quickly and avoid reordering what we already have.",
+        "icon": "box"
+      }
+    ],
+    "listLabel": "What I work on"
+  },
+  "build": {
+    "lead": "A tool isn't finished if only its builder can keep it running. I build so the next person, or future me, can fix it.",
+    "blocks": [
+      {
+        "show": true,
+        "title": "A runbook for every app",
+        "text": "My apps and home server come with plain-English runbooks: what each piece does, how to change it, and what to do when it breaks.",
+        "icon": "doc"
+      },
+      {
+        "show": true,
+        "title": "Maintainable without me",
+        "text": "Where I can, everyday changes happen in an admin page or a small settings file, not in code. My household chore app has an admin console where a non-technical user can change reminder days, email wording and task lists. That's an accessibility choice and a backup plan: if I'm not around, or a paid AI service isn't, the system can still be fixed by hand or with help from a free model running on my own computer.",
+        "icon": "sliders"
+      },
+      {
+        "show": true,
+        "title": "Spend on purpose",
+        "text": "AI costs money, so I decide which model does which job: a large model for design and judgment, cheaper models for bulk work, and a free local model where privacy matters.",
+        "icon": "coin"
+      },
+      {
+        "show": true,
+        "title": "Built with AI, run by me",
+        "text": "I build my personal projects with AI coding assistants: I design them, direct the work, test it and run it.",
+        "icon": "spark"
+      }
+    ],
+    "homelab": "I run a home server that replaces paid services with ones I host myself: a photo library, a password manager, an audiobook server and a status page with alerts. It runs on Docker, with a secure tunnel for the services that need outside access and a private network for the ones that don't. Nightly backups go to a second drive and off-site, and a local AI model handles things I'd rather not send anywhere.",
+    "diagram": "assets/homelab-diagram.svg",
+    "diagramCaption": "How my home server fits together.",
+    "map": {
+      "heads": [
+        "Who uses it",
+        "How they get in",
+        "One home PC",
+        "Off the PC"
+      ],
+      "pcNote": "Windows services + Docker containers",
+      "who": [
+        "Public visitors",
+        "5-person household",
+        "Friends (photo share links)",
+        "Me, on my phone, home or away"
+      ],
+      "rows": [
+        {
+          "door": {
+            "tone": "blue",
+            "title": "Secure tunnel",
+            "text": "No open ports on the home router."
+          },
+          "pc": {
+            "tone": "blue",
+            "title": "Public, through the tunnel",
+            "items": [
+              "Stock-prediction record",
+              "Household chore app",
+              "Photo library",
+              "Password manager",
+              "Audiobooks and a status page"
+            ]
+          },
+          "off": {
+            "tone": "plain",
+            "title": "Free cloud tiers",
+            "items": [
+              "Web pages and the Job Match app",
+              "Databases and email sending",
+              "Standby server if the PC goes down"
+            ]
+          }
+        },
+        {
+          "door": {
+            "tone": "green",
+            "title": "Private network",
+            "text": "Only my own devices can reach these."
+          },
+          "pc": {
+            "tone": "green",
+            "title": "Private only",
+            "items": [
+              "Budget app (bank data stays home)",
+              "Local AI chat on my own files",
+              "Media server"
+            ]
+          },
+          "off": null
+        },
+        {
+          "door": null,
+          "pc": {
+            "tone": "amber",
+            "title": "Runs by itself",
+            "items": [
+              "Daily health check",
+              "Nightly backups"
+            ]
+          },
+          "off": {
+            "tone": "amber",
+            "title": "Backup drive and off-site copy",
+            "text": "Every database, every night, with a written restore plan."
+          }
+        }
+      ],
+      "footnote": "Paid AI only where it earns its cost; a free local model handles private work. Every app has a plain-English runbook, so it can be fixed by hand or with a local AI model, without depending on any one paid tool."
+    }
+  },
+  "projects": [
+    {
+      "show": true,
+      "title": "Chore app",
+      "kind": "Live app, used daily",
+      "text": "A five-person household kept arguing about who owed which chore. Now each person opens the app on their phone and sees only their own jobs for the week, with email reminders and an admin console anyone in the house can use.",
+      "url": "",
+      "linkText": "",
+      "art": "chore",
+      "image": "assets/shot-chore.jpg"
+    },
+    {
+      "show": true,
+      "title": "Auction Watch",
+      "kind": "Automation",
+      "text": "Local online auctions list thousands of lots a week. Every morning this checks two auction sites, prices every lot from about 40,000 past sales, and emails a short list with a suggested max bid. Graded against one finished auction: 8 of the 13 emailed lots sold at or under the suggested bid (one auction is a small sample).",
+      "url": "",
+      "linkText": "",
+      "art": "auction",
+      "image": "assets/shot-auction.jpg"
+    },
+    {
+      "show": true,
+      "title": "Budget app",
+      "kind": "Private app",
+      "text": "A personal replacement for Mint: imports bank statement files, sorts spending with rules that learn, nets out transfers between my own accounts, and projects the next six months. No bank logins, and it never touches the public internet.",
+      "url": "",
+      "linkText": "",
+      "art": "budget",
+      "image": "assets/shot-budget.jpg"
+    },
+    {
+      "show": true,
+      "title": "WalkForwardEdge",
+      "kind": "Public research record",
+      "text": "A public, honest record of machine-learning stock signals: every prediction is logged before the outcome is known and graded afterward, including the experiments that failed.",
+      "url": "https://walkforwardedge.com",
+      "linkText": "walkforwardedge.com",
+      "art": "chart",
+      "image": "assets/shot-wfe.jpg"
+    },
+    {
+      "show": true,
+      "title": "Job Match",
+      "kind": "Job-search board",
+      "text": "I extended a friend's starter app into my own job-search board: a monthly budget for the job-listing service, commute and pay rules, pay estimates, and detection of where a job is really based.",
+      "url": "",
+      "linkText": "",
+      "art": "jobs",
+      "image": "assets/shot-jobs.jpg"
+    },
+    {
+      "show": true,
+      "title": "Sillito Sourdough",
+      "kind": "Past project",
+      "text": "Online ordering site for my home micro-bakery: menu, pickup slots and order emails. The bakery is on pause.",
+      "url": "https://sillitosourdough.org",
+      "linkText": "sillitosourdough.org",
+      "art": "bread",
+      "image": "assets/shot-bread.jpg"
+    }
+  ],
+  "games": [
+    {
+      "show": true,
+      "title": "GMTK Game Jam 2023 entry",
+      "text": "A 48-hour game jam with a team of four, in Godot. I made the most commits on the team.",
+      "url": "https://github.com/Starlogic-Studios/Game-Jam-2023",
+      "linkText": "Source on GitHub",
+      "art": "jam"
+    },
+    {
+      "show": true,
+      "title": "Butter Buster",
+      "text": "A 2D platformer in Godot 4 with Starlogic Studios. I wrote most of the code (23 of 29 commits).",
+      "url": "",
+      "linkText": "",
+      "art": "platformer"
+    }
+  ],
+  "gamesNote": "Plus learning projects in Godot and Unreal on my GitHub.",
+  "earlierWeb": {
+    "show": false,
+    "text": "Earlier web work (2022-2023): sites for a cafe and a martial-arts school.",
+    "links": [
+      {
+        "text": "Wen's Cafe",
+        "url": "https://wens-cafe.vercel.app"
+      },
+      {
+        "text": "Maldonado ATA",
+        "url": "https://maldonado-ata.vercel.app"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "show": true,
+      "when": "Nov 2024 - now",
+      "title": "Technical Staff Assistant III (Engineering Technician)",
+      "where": "Applied Research Laboratories, UT Austin",
+      "text": "Battery systems, heavy deployment equipment, pressure vessels, sea-test prep, and the lab's inventory system.",
+      "icon": "lab"
+    },
+    {
+      "show": true,
+      "when": "Jun 2022 - Nov 2024",
+      "title": "Lead Technician and Trainer",
+      "where": "Patriot Pool and Spa",
+      "text": "Independent route of 55+ pools a week; pump and equipment repair. Promoted to Lead Technician and Trainer in 2023 and trained new technicians to my standard: fast, clean work and safe driving (50,000+ miles with no accidents).",
+      "icon": "pool"
+    },
+    {
+      "show": true,
+      "when": "2024 - now",
+      "title": "Founder (part-time)",
+      "where": "Sillito Sourdough",
+      "text": "Home micro-bakery: recipes, production schedule, inventory and orders. Built the online ordering site.",
+      "icon": "bread"
+    },
+    {
+      "show": true,
+      "when": "Feb 2020 - Jul 2021",
+      "title": "Co-owner",
+      "where": "KC Surplus, Layton, Utah",
+      "text": "Overstock resale with my brother on Facebook Marketplace, eBay and KSL, plus online auctions on HiBid as Utah Bids, which we set up with my dad. Over $100k in sales in year one; ran at a profit until we closed it to move back to Texas.",
+      "icon": "box"
+    },
+    {
+      "show": false,
+      "when": "Jul 2021 - Jun 2022",
+      "title": "Stocker",
+      "where": "Sam's Club",
+      "text": "Inventory accuracy; trained new team members.",
+      "icon": "cart"
+    },
+    {
+      "show": false,
+      "when": "Jun 2019 - Jan 2020",
+      "title": "Delivery Driver",
+      "where": "Marco's Pizza",
+      "text": "1,400+ deliveries with no accidents; Employee of the Month twice.",
+      "icon": "pizza"
+    }
+  ],
+  "education": [
+    {
+      "show": true,
+      "text": "Electrical engineering pathway, Austin Community College (2025 - now)"
+    },
+    {
+      "show": true,
+      "text": "Full Stack Coding Boot Camp certificate, UT Austin (2023, 24 weeks)"
+    }
+  ],
+  "footer": "Built and maintained by Koby Sillito.",
+  "contact": {
+    "title": "Let's talk.",
+    "badge": "open to new work · say hello · "
+  }
+}

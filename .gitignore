@@ -1,0 +1,8 @@
+# Kept on the PC only, never public
+index-v*.html
+scrub_check.py
+scrub-list.json
+*.cmd
+RUNBOOK.md
+assets/homelab-diagram.svg
+.vercel

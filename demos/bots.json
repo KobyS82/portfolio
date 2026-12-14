@@ -1,0 +1,112 @@
+{
+  "_help": "Words and made-up tasks for the 'Watch one night' demo (demos/bots.js draws it). Change text between the quotes. Costs are in dollars. spentBefore = what the week had already spent before tonight; capDefault/capMin/capMax = the weekly cap slider. tasksPerNight = how many tasks one night runs (the real system uses 4). Everything here is invented: never put real task names or outputs in this file, it is public.",
+  "title": "Watch one night",
+  "note": "Made-up tasks and costs, so you can watch the steps. The real system runs these same steps every night at 2am.",
+  "realLine": "Real numbers so far: 21 overnight runs, about $0.32 a task on average (an API-price estimate).",
+  "runText": "Run tonight",
+  "againText": "Run the next night",
+  "runningText": "Running...",
+  "resetText": "Start over",
+  "capLabel": "Weekly budget cap",
+  "sundayLabel": "It's Sunday (planner re-ranks the queue first)",
+  "spentLabel": "Spent this week",
+  "tasksPerNight": 4,
+  "spentBefore": 19.2,
+  "capDefault": 20,
+  "capMin": 19.5,
+  "capMax": 21.5,
+  "plannerCost": 0.24,
+  "columns": [
+    "Inbox notes",
+    "Queue",
+    "AI agent",
+    "Needs your review",
+    "Checked"
+  ],
+  "inbox": [
+    {
+      "text": "did: pricing summary looks good",
+      "kind": "did",
+      "task": "t0"
+    },
+    {
+      "text": "new: find 3 free uptime monitors",
+      "kind": "new",
+      "task": {
+        "id": "t9",
+        "title": "Find 3 free uptime monitors",
+        "file": "uptime-options.md",
+        "cost": 0.27,
+        "rank": 2
+      }
+    }
+  ],
+  "review": [
+    {
+      "id": "t0",
+      "title": "Summarize 5 competitor pricing pages",
+      "file": "pricing-summary.md"
+    }
+  ],
+  "queue": [
+    {
+      "id": "t1",
+      "title": "Draft a FAQ for the order form",
+      "file": "order-faq.md",
+      "cost": 0.31,
+      "rank": 3
+    },
+    {
+      "id": "t2",
+      "title": "Make fake test data for a demo",
+      "file": "test-leads.csv",
+      "cost": 0.28,
+      "rank": 4
+    },
+    {
+      "id": "t3",
+      "title": "Outline a 60-second video script",
+      "file": "video-outline.md",
+      "cost": 0.35,
+      "rank": 1
+    },
+    {
+      "id": "t4",
+      "title": "Compare 3 free CRM tools",
+      "file": "crm-compare.md",
+      "cost": 0.42,
+      "rank": 5
+    },
+    {
+      "id": "t5",
+      "title": "Check a README for broken links",
+      "file": "link-check.md",
+      "cost": 0.19,
+      "rank": 6
+    }
+  ],
+  "lines": {
+    "start": "2:00 am. The scheduler wakes the bots.",
+    "inbox": "Reading the inbox notes.",
+    "did": "Marked \"{title}\" as checked.",
+    "new": "Added \"{title}\" to the queue.",
+    "planner": "Sunday: the planner re-ranks the queue (${cost}).",
+    "pick": "Starting \"{title}\". Tools: read and search only.",
+    "done": "Draft saved as {file}. Cost ${cost}.",
+    "cap": "Stopped: this week's budget cap is used up. The rest waits for next week.",
+    "empty": "The queue is empty. Nothing left to run.",
+    "morning": "Morning report: {n} new drafts to check, ${cost} spent tonight.",
+    "ok": "You checked \"{title}\".",
+    "redo": "Sent back: \"{title}\" goes back in the queue with your note."
+  },
+  "reviewOk": "Looks good",
+  "reviewRedo": "Redo",
+  "guardTitle": "Guardrails",
+  "guardrails": [
+    "Can read and search, but can't send, post or push anything",
+    "Writes drafts into one folder only",
+    "Every task's cost is logged; a weekly cap stops the run",
+    "Nothing counts as done until a person checks it",
+    "The lists are backed up before the planner edits them"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_help": "ALL the site's words live in this file. Change text between the quotes and save. Every item with \"show\" can be hidden: true = on the site, false = hidden. In preview mode (\"preview\": true) hidden items still appear, greyed, so you can see them. Set preview to false before the site goes public. How-to: RUNBOOK.md. \"art\" picks the drawing on a project card: bots, chore, auction, budget, chart, jobs, bread, jam, platformer, web. \"photo\" is the big hero background, \"portrait\" the colour photo in About (empty = none). \"keywords\" are the big words that light up above the technician list. \"motion\": \"auto\" = follow each visitor's reduce-motion setting (use this when public), \"always\" = always animate, \"off\" = never. \"icon\" picks a small picture: lab, pool, bread, box, cart, pizza, cap, battery, wrench, gauge, wave, doc, sliders, coin, spark, phone, mail, chart, shield, briefcase, clock, game, code, server. PROJECT CARDS: \"headline\" = the business problem, shown big (the app name goes under it); \"uses\" = the little \"where a business uses this\" tags; \"stat\" = one big proof number (\"big\") with a short line under it (\"small\"). Leave any of them out and that part just disappears. \"workTitle\" is the Work page heading. Card order = order in this list.",
+  "_help": "ALL the site's words live in this file. Change text between the quotes and save. Every item with \"show\" can be hidden: true = on the site, false = hidden. In preview mode (\"preview\": true) hidden items still appear, greyed, so you can see them. Set preview to false before the site goes public. How-to: RUNBOOK.md. \"art\" picks the drawing on a project card: bots, chore, auction, budget, chart, jobs, bread, jam, platformer, web. \"photo\" is the big hero background, \"portrait\" the colour photo in About (empty = none). \"keywords\" are the big words that light up above the technician list. \"motion\": \"auto\" = follow each visitor's reduce-motion setting (use this when public), \"always\" = always animate, \"off\" = never. \"icon\" picks a small picture: lab, pool, bread, box, cart, pizza, cap, battery, wrench, gauge, wave, doc, sliders, coin, spark, phone, mail, chart, shield, briefcase, clock, game, code, server. PROJECT CARDS: \"headline\" = the business problem, shown big (the app name goes under it); \"uses\" = the little \"where a business uses this\" tags; \"stat\" = one big proof number (\"big\") with a short line under it (\"small\"). Leave any of them out and that part just disappears. \"workTitle\" is the Work page heading. Card order = order in this list. \"demo\" adds a Try-it button that opens demos/<name> in a pop-up (only \"bots\" exists so far); \"demoText\" is its label. Delete \"demo\" to remove the button.",
   "preview": false,
   "motion": "auto",
   "name": "Koby Sillito",
@@ -298,6 +298,8 @@
         "big": "$0.32",
         "small": "average AI cost per task over the first 21 overnight runs (estimate)"
       },
+      "demo": "bots",
+      "demoText": "Watch one night",
       "url": "",
       "linkText": "",
       "art": "bots",

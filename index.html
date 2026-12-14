@@ -261,6 +261,16 @@ h2{font-size:clamp(34px,5vw,56px);margin-bottom:26px}
 .stat b{font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--amber);white-space:nowrap;line-height:1.1}
 .stat span{font-size:14.5px;line-height:1.45;color:var(--soft)}
 @media (max-width:520px){.stat{grid-template-columns:1fr}}
+/* "Try it" demo button + pop-up. Each demo = demos/<name>.js + .json + .css; a project gets "demo": "<name>". */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
+.try{font:inherit;font-size:16.5px;font-weight:500;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 22px;border-radius:99px;border:0;background:var(--mint);color:#0b1424;cursor:pointer;box-shadow:0 10px 30px -10px rgba(110,231,200,.6);transition:translate .25s,box-shadow .25s}
+.try:hover{translate:0 -2px;box-shadow:0 14px 34px -10px rgba(110,231,200,.8)}
+.try i{width:9px;height:9px;border-radius:50%;background:#0b1424;animation:bd-live 1.4s ease-in-out infinite alternate}
+@keyframes bd-live{from{opacity:.35}to{opacity:1}}
+dialog.demo{width:min(1180px,94vw);max-width:none;max-height:92vh;padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:16px;background:#0e1729;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.demo::backdrop{background:rgba(4,8,16,.78);backdrop-filter:blur(3px)}
+dialog.demo .x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#16223a;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;margin:-6px -6px 0 12px}
+@media (max-width:820px){dialog.demo{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;border:0}}
 .go{display:inline-flex;align-items:center;gap:10px;font-size:18px;margin-top:6px;min-height:44px}
 .go svg{width:18px;height:18px;transition:translate .3s}
 .go:hover svg{translate:3px -3px}
@@ -532,6 +542,8 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
   <footer id="foot"></footer></div>
 </div></section>
 
+<dialog class="demo" id="demo" aria-label="Interactive demo"><button class="x" type="button" aria-label="Close">&times;</button><div id="demoBody"></div></dialog>
+
 <script>
 {
   if('scrollRestoration' in history)history.scrollRestoration='manual';   // a refresh always starts at the top
@@ -665,7 +677,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     const go=p=>safeUrl(p.url)?`<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkText||'Visit website')} ${ext}</a>`:'';
     if(c.workTitle)$('workTitle').textContent=c.workTitle;
     const P=vis(c.projects);
-    $('proj').innerHTML=P.length?P.map((p,i)=>`<article class="p${hid(p)}"><div class="art rv ${i%2?'r':'l'}">${art(p)}</div><div class="rv ${i%2?'l':'r'}" style="--d:180ms"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.headline||p.title)}</h3>${p.headline?`<div class="who">${esc(p.title)}</div>`:''}<p>${esc(p.text)}</p>${(p.uses||[]).length?`<div class="uh">${esc(c.usesLabel||'Where a business uses this')}</div><ul class="uses">${p.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:''}${p.stat&&p.stat.big?`<div class="stat"><b>${esc(p.stat.big)}</b><span>${esc(p.stat.small)}</span></div>`:''}${go(p)}</div></article>`).join(''):'<p class="note">Projects coming soon.</p>';
+    $('proj').innerHTML=P.length?P.map((p,i)=>`<article class="p${hid(p)}"><div class="art rv ${i%2?'r':'l'}">${art(p)}</div><div class="rv ${i%2?'l':'r'}" style="--d:180ms"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.headline||p.title)}</h3>${p.headline?`<div class="who">${esc(p.title)}</div>`:''}<p>${esc(p.text)}</p>${(p.uses||[]).length?`<div class="uh">${esc(c.usesLabel||'Where a business uses this')}</div><ul class="uses">${p.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:''}${p.stat&&p.stat.big?`<div class="stat"><b>${esc(p.stat.big)}</b><span>${esc(p.stat.small)}</span></div>`:''}<div class="acts">${p.demo?`<button class="try" type="button" data-demo="${esc(p.demo)}"><i></i>${esc(p.demoText||'Try it')}</button>`:''}${go(p)}</div></div></article>`).join(''):'<p class="note">Projects coming soon.</p>';
     $('games').innerHTML=vis(c.games).map((g,i)=>`<article class="rv${hid(g)}"${d(i)}><div class="art">${art(g)}</div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${go(g)}</article>`).join('');
     $('gamesNote').textContent=c.gamesNote||'';
     const e=c.earlierWeb;
@@ -789,7 +801,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     const panelAt=v=>panels.find((p,i)=>i&&near(tops[i],v))||null;
     const setPull=(p,v)=>{pullP=p;pullV=v};
     function wheel(e){
-      if(e.ctrlKey||!MOVE||!CLICKS)return;
+      if(e.ctrlKey||!MOVE||!CLICKS||e.target.closest&&e.target.closest('dialog'))return;   // the demo pop-up scrolls normally
       const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?vh:1);
       if(Math.abs(dy)<.5)return;
       e.preventDefault();
@@ -847,6 +859,22 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     size();
     requestAnimationFrame(()=>requestAnimationFrame(tick));
   }
+
+  // ---- "Try it" demos: a button with data-demo="bots" loads demos/bots.json + .css + .js and opens the pop-up ----
+  const dlg=$('demo'),demoBox=$('demoBody'),loaded={};let demoStop=null;
+  const loadOnce=(tag,attrs)=>new Promise((ok,no)=>{const k=attrs.src||attrs.href;if(loaded[k])return ok();const el=document.createElement(tag);Object.assign(el,attrs);el.onload=()=>{loaded[k]=1;ok()};el.onerror=no;document.head.append(el)});
+  async function openDemo(name){
+    if(!/^[a-z0-9-]+$/.test(name))return;
+    try{
+      const [data]=await Promise.all([fetch(`demos/${name}.json`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+        loadOnce('link',{rel:'stylesheet',href:`demos/${name}.css`}),loadOnce('script',{src:`demos/${name}.js`})]);
+      demoBox.innerHTML='';demoStop=window.DEMOS[name](demoBox,data,{motion:MOVE});dlg.showModal();dlg.scrollTop=0;
+    }catch(err){console.error(err);alert('Sorry, this demo could not load.')}
+  }
+  dlg.addEventListener('close',()=>{if(demoStop)demoStop();demoStop=null;demoBox.innerHTML=''});
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});   // click the dark backdrop to close
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(b)openDemo(b.dataset.demo)});
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(err=>{console.error(err);$('err').style.display='block'});
 }

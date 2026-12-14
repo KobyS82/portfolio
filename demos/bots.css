@@ -1,0 +1,52 @@
+/* Styles for the "Watch one night" demo (demos/bots.js). Colours come from index.html's :root variables. */
+.bd-head h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
+.bd-head p{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.bd-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.bd-ctl button{font:inherit;font-size:15px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:42px}
+.bd-ctl button.solid{background:var(--mint);color:#0b1424;border-color:var(--mint);font-weight:500}
+.bd-ctl button:disabled{opacity:.45;cursor:default}
+.bd-cap,.bd-sun{font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.bd-cap b{color:var(--ink);font-weight:500;min-width:52px}
+.bd-cap input{accent-color:var(--amber);width:130px}
+.bd-sun input{accent-color:var(--mint);width:18px;height:18px}
+.bd-meter{flex:1 1 220px;min-width:200px}
+.bd-mtxt{font-size:14px;color:var(--soft);margin-bottom:5px}.bd-mtxt b{color:var(--ink);font-weight:500}
+.bd-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bd-bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1),background .3s}
+.bd-meter.over .bd-bar i{background:#f07a6a}
+.bd-meter.over .bd-mtxt b{color:#f07a6a}
+.bd-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.bd-col{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:170px}
+.bd-col h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:2px 2px 10px;font-weight:500}
+.bd-col[data-col="2"]{border-color:rgba(110,231,200,.45);background:rgba(110,231,200,.05)}
+.bd-list{display:grid;gap:8px;align-content:start}
+.bd-empty{color:var(--line);text-align:center;padding:14px 0}
+.bd-card{background:#16223a;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13.5px;line-height:1.35;display:grid;gap:5px;will-change:transform}
+.bd-card.note{background:rgba(240,190,90,.1);border-color:rgba(240,190,90,.35);font-family:"Space Mono",monospace;font-size:12.5px}
+.bd-card.note.new{background:rgba(143,151,216,.12);border-color:rgba(143,151,216,.4)}
+.bd-t{color:var(--ink)}
+.bd-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.bd-cost{font-size:12.5px;color:var(--amber)}
+.bd-file{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--mint)}
+.bd-tag{justify-self:start;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(240,190,90,.15);color:var(--amber)}
+.bd-tag.work{background:rgba(110,231,200,.15);color:var(--mint);animation:bd-pulse 1.2s ease-in-out infinite alternate}
+@keyframes bd-pulse{from{opacity:.55}to{opacity:1}}
+.bd-btns{display:flex;gap:6px;flex-wrap:wrap}
+.bd-btns button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:32px}
+.bd-btns button:first-child{border-color:var(--mint);color:var(--mint)}
+.bd-btns button:disabled{opacity:.4;cursor:default}
+.bd-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.bd-log{margin:0;padding:12px 14px 12px 34px;border:1px solid var(--line);border-radius:10px;min-height:120px;max-height:170px;overflow:auto;font-family:"Space Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--soft)}
+.bd-log li.warn{color:#f07a6a}.bd-log li.good{color:var(--mint)}
+.bd-guard{border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.bd-guard h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 8px;font-weight:500}
+.bd-guard ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.4}
+.bd-guard li{padding-left:22px;position:relative}
+.bd-guard li::before{content:"";position:absolute;left:2px;top:4px;width:10px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+.bd-real{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+@media (max-width:900px){
+  .bd-board{grid-template-columns:1fr 1fr}
+  .bd-col[data-col="0"]{grid-column:1/-1;min-height:0}
+  .bd-col[data-col="2"]{grid-column:1/-1;min-height:0}
+  .bd-foot{grid-template-columns:1fr}
+}

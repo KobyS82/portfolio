@@ -718,7 +718,9 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     // Page tops in the document. Sticky pages keep their space, so each top = sum of the heights before it.
     function size(){
       vh=innerHeight;
-      let y=panels[0].offsetTop;
+      // The first page is sticky, so its offsetTop grows as you scroll. Measure it un-stuck for a moment, or every
+      // resting spot shifts by the scroll position whenever this runs mid-page (window resize, a picture loading).
+      const p0=panels[0];p0.style.position='relative';let y=p0.offsetTop;p0.style.position='';
       panels.forEach((p,i)=>{p.style.zIndex=i+1;const h=p.offsetHeight;tops[i]=y;heights[i]=h;y+=h;p.classList.toggle('tall',h>vh+4);
         const st=Math.min(0,vh-h);p.style.setProperty('--st',st+'px');p.style.setProperty('--origin',`50% ${Math.round(-st+vh/2)}px`)});
       // Resting spots: the very top, every page's top, plus the bottom of any page taller than the screen.
@@ -769,7 +771,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     // the CLICKS-th click flings it into place over GLIDE ms. Wheel input during a fling is ignored, and after it lands
     // the wheel must pause for QUIET ms before the next page can start (stops spinning wheels/touchpad momentum skipping pages).
     // HOLD = ms a half-done stretch waits before springing back. CLICKS=0 turns all of this off.
-    const CLICKS=3, PEEK=90, GLIDE=1000, HOLD=1800, QUIET=160;
+    const CLICKS=3, PEEK=90, GLIDE=1000, HOLD=1000, QUIET=160;
     const easeGlide=t=>1-Math.pow(1-t,4), easeOut=t=>1-Math.pow(1-t,3), easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     const near=(a,b)=>Math.abs(a-b)<1.5;
     const nextStop=(t,s)=>s>0?stops.find(v=>v>t+1.5):[...stops].reverse().find(v=>v<t-1.5);
@@ -787,7 +789,9 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       if(settling){if(gap<QUIET)return;settling=false}                // wait for the wheel to go quiet after a fling
       if(!raf&&!tension)cur=tgt=scrollY;
       const z=zoneAt(tgt,s);
-      if(z){tension=0;setPull(null,0);tgt=Math.min(z[1],Math.max(z[0],tgt+dy));run();return}   // free scrolling inside a long page
+      if(z){tension=0;setPull(null,0);tgt=Math.min(z[1],Math.max(z[0],tgt+dy));
+        if(near(tgt,s>0?z[1]:z[0]))settling=true;   // reached the end of a long page: the rest of this spin is dropped, so it doesn't half-pull the next page
+        run();return}   // free scrolling inside a long page
       if(s!==dir){tension=0;dir=s}
       tension+=inc;
       stretch();

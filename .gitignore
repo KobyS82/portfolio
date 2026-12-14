@@ -1,6 +1,7 @@
 # Kept on the PC only, never public
 index-v*.html
 scrub_check.py
+make_plane.py
 scrub-list.json
 *.cmd
 RUNBOOK.md

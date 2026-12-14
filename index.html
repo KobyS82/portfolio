@@ -79,7 +79,19 @@ h2{font-size:clamp(34px,5vw,56px);margin-bottom:26px}
 .hero .bg svg{position:absolute;right:-6%;top:12%;width:min(780px,105%);height:auto;opacity:.9}
 .hero .wrap.txt{padding-bottom:clamp(60px,10vh,110px)}
 .hero .label{color:#fff;letter-spacing:.12em}
-.hero h1{font-size:clamp(44px,8vw,92px);font-weight:600;color:#eef2ff;max-width:12ch}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:600;color:#eef2ff;max-width:none}
+/* Hello title underlines: each line's underline sweeps in, glows, fades, then rests as a thin line. Line 2 follows
+   line 1 by --ugap. Colour: background on .ln::after. */
+.hero h1{--ugap:.8s}
+.hero h1 .ln{display:block;width:fit-content;position:relative;padding-bottom:.1em}
+.hero h1 .ln::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--mint);opacity:.4;transform-origin:left}
+.moving .hero h1 .ln::after{opacity:0;transform:scaleX(0)}
+.moving .hero h1.in .ln::after{animation:underglow 2.4s cubic-bezier(.3,.7,.3,1) calc(.8s + var(--n)*var(--ugap)) both}
+@keyframes underglow{
+  0%{opacity:0;transform:scaleX(0) scaleY(2);box-shadow:0 0 0 transparent}
+  28%{opacity:1;transform:scaleX(1) scaleY(2);box-shadow:0 0 18px rgba(110,231,200,.95),0 0 44px rgba(110,231,200,.6)}
+  55%{opacity:.15;transform:scaleX(1) scaleY(1.4);box-shadow:0 0 8px rgba(110,231,200,.3)}
+  100%{opacity:.45;transform:scaleX(1) scaleY(.67);box-shadow:0 0 0 transparent}}
 .pitch{font-size:clamp(17px,2.1vw,21px);color:#dfe4f5;max-width:44ch;margin-top:22px}
 .cue{display:inline-flex;margin-top:30px;font-family:"Space Mono",monospace;font-size:14px;color:#fff;gap:14px;align-items:center}
 .cue .arr{width:46px;height:46px;border:1.5px solid var(--mint);border-radius:50%;display:grid;place-items:center;color:var(--mint);font-size:22px}
@@ -515,6 +527,9 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     $('foot').textContent=c.footer||'';
     document.querySelectorAll('.pat').forEach(p=>p.style.backgroundImage=pattern(p.dataset.pat.split(','),p.dataset.ink||'#c9d3e6'));
     document.querySelectorAll('.words').forEach(words);
+    // Hello title: two lines ("My name is" / the name), each with its own underline (CSS "underglow").
+    {const h=$('h1'),ws=[...h.querySelectorAll('.w')].map(w=>w.outerHTML),cut=3;
+     if(ws.length>cut)h.innerHTML=`<span class="ln" style="--n:0">${ws.slice(0,cut).join(' ')}</span><span class="ln" style="--n:1">${ws.slice(cut).join(' ')}</span>`;}
     engine();
   }
 

@@ -1,5 +1,5 @@
 {
-  "_help": "ALL the site's words live in this file. Change text between the quotes and save. Every item with \"show\" can be hidden: true = on the site, false = hidden. In preview mode (\"preview\": true) hidden items still appear, greyed, so you can see them. Set preview to false before the site goes public. How-to: RUNBOOK.md. \"art\" picks the drawing on a project card: chore, auction, budget, chart, jobs, bread, jam, platformer, web. \"photo\" is the big hero background, \"portrait\" the colour photo in About (empty = none). \"keywords\" are the big words that light up above the technician list. \"motion\": \"auto\" = follow each visitor's reduce-motion setting (use this when public), \"always\" = always animate, \"off\" = never. \"icon\" picks a small picture: lab, pool, bread, box, cart, pizza, cap, battery, wrench, gauge, wave, doc, sliders, coin, spark, phone, mail, chart, shield, briefcase, clock, game, code, server.",
+  "_help": "ALL the site's words live in this file. Change text between the quotes and save. Every item with \"show\" can be hidden: true = on the site, false = hidden. In preview mode (\"preview\": true) hidden items still appear, greyed, so you can see them. Set preview to false before the site goes public. How-to: RUNBOOK.md. \"art\" picks the drawing on a project card: bots, chore, auction, budget, chart, jobs, bread, jam, platformer, web. \"photo\" is the big hero background, \"portrait\" the colour photo in About (empty = none). \"keywords\" are the big words that light up above the technician list. \"motion\": \"auto\" = follow each visitor's reduce-motion setting (use this when public), \"always\" = always animate, \"off\" = never. \"icon\" picks a small picture: lab, pool, bread, box, cart, pizza, cap, battery, wrench, gauge, wave, doc, sliders, coin, spark, phone, mail, chart, shield, briefcase, clock, game, code, server. PROJECT CARDS: \"headline\" = the business problem, shown big (the app name goes under it); \"uses\" = the little \"where a business uses this\" tags; \"stat\" = one big proof number (\"big\") with a short line under it (\"small\"). Leave any of them out and that part just disappears. \"workTitle\" is the Work page heading. Card order = order in this list.",
   "preview": false,
   "motion": "auto",
   "name": "Koby Sillito",
@@ -37,10 +37,22 @@
         "head": "Who I am",
         "icon": "briefcase",
         "items": [
-          { "show": true, "text": "Engineering technician at UT Austin's Applied Research Laboratories (since 2024)" },
-          { "show": true, "text": "Electrical engineering student at Austin Community College" },
-          { "show": true, "text": "Former lead technician and trainer; ran two small businesses of my own" },
-          { "show": true, "text": "Based in Round Rock, Texas" }
+          {
+            "show": true,
+            "text": "Engineering technician at UT Austin's Applied Research Laboratories (since 2024)"
+          },
+          {
+            "show": true,
+            "text": "Electrical engineering student at Austin Community College"
+          },
+          {
+            "show": true,
+            "text": "Former lead technician and trainer; ran two small businesses of my own"
+          },
+          {
+            "show": true,
+            "text": "Based in Round Rock, Texas"
+          }
         ]
       },
       {
@@ -48,10 +60,22 @@
         "head": "What I do",
         "icon": "wrench",
         "items": [
-          { "show": true, "text": "Build and refurbish battery systems and test hardware" },
-          { "show": true, "text": "Built the inventory system my lab's engineers use" },
-          { "show": true, "text": "Build AI and automation tools on my own time, on a budget" },
-          { "show": true, "text": "Write runbooks so my tools can be fixed without me" }
+          {
+            "show": true,
+            "text": "Build and refurbish battery systems and test hardware"
+          },
+          {
+            "show": true,
+            "text": "Built the inventory system my lab's engineers use"
+          },
+          {
+            "show": true,
+            "text": "Build AI and automation tools on my own time, on a budget"
+          },
+          {
+            "show": true,
+            "text": "Write runbooks so my tools can be fixed without me"
+          }
         ]
       },
       {
@@ -59,12 +83,22 @@
         "head": "What I'm looking for",
         "icon": "spark",
         "items": [
-          { "show": true, "text": "Roles where I build the tools and automations behind the work" },
-          { "show": true, "text": "Operations, internal tools, AI workflows" }
+          {
+            "show": true,
+            "text": "Roles where I build the tools and automations behind the work"
+          },
+          {
+            "show": true,
+            "text": "Operations, internal tools, AI workflows"
+          }
         ]
       }
     ],
-    "cta": { "show": true, "text": "Get in touch", "url": "#contact" }
+    "cta": {
+      "show": true,
+      "text": "Get in touch",
+      "url": "#contact"
+    }
   },
   "aboutTitle": "Wrench in one hand, systems in the other",
   "about": [
@@ -224,12 +258,25 @@
       "footnote": "Paid AI only where it earns its cost; a free local model handles private work. Every app has a plain-English runbook, so it can be fixed by hand or with a local AI model, without depending on any one paid tool."
     }
   },
+  "workTitle": "Built for real problems",
+  "usesLabel": "Where a business uses this",
   "projects": [
     {
       "show": true,
       "title": "Chore app",
       "kind": "Live app, used daily",
-      "text": "A five-person household kept arguing about who owed which chore. Now each person opens the app on their phone and sees only their own jobs for the week, with email reminders and an admin console anyone in the house can use.",
+      "headline": "Recurring work that doesn't get dropped",
+      "text": "Each person opens the app on their phone and sees only their own jobs for the week. Email reminders go out on a schedule, and a plain admin page lets a non-technical person change tasks, reminder days and email wording without a developer.",
+      "uses": [
+        "Restaurant open/close checklists",
+        "Cleaning crews",
+        "Maintenance rounds",
+        "Small-office duties"
+      ],
+      "stat": {
+        "big": "5 people",
+        "small": "using it daily since August 2026"
+      },
       "url": "",
       "linkText": "",
       "art": "chore",
@@ -237,9 +284,41 @@
     },
     {
       "show": true,
+      "title": "Night bots",
+      "kind": "AI agent queue",
+      "headline": "An overnight AI back office, with a budget and a human sign-off",
+      "text": "While I sleep, an AI agent works through a queue of research and drafting tasks. It can read and search but only writes drafts; every result waits for me to check it. A weekly planner re-ranks the queue, I add tasks by writing plain notes in an inbox, and each run's cost is logged against a weekly cap.",
+      "uses": [
+        "Overnight research",
+        "First drafts for review",
+        "Back-office queues",
+        "AI spend caps"
+      ],
+      "stat": {
+        "big": "$0.32",
+        "small": "average AI cost per task over the first 21 overnight runs (estimate)"
+      },
+      "url": "",
+      "linkText": "",
+      "art": "bots",
+      "image": ""
+    },
+    {
+      "show": true,
       "title": "Auction Watch",
       "kind": "Automation",
-      "text": "Local online auctions list thousands of lots a week. Every morning this checks two auction sites, prices every lot from about 40,000 past sales, and emails a short list with a suggested max bid. Graded against one finished auction: 8 of the 13 emailed lots sold at or under the suggested bid (one auction is a small sample).",
+      "headline": "A morning shortlist instead of hours of scrolling",
+      "text": "Every morning it checks two local auction sites, prices every lot from about 40,000 past sales, and emails a short list with a suggested max bid.",
+      "uses": [
+        "Resale sourcing",
+        "Procurement",
+        "Competitor price watching",
+        "Daily lead lists"
+      ],
+      "stat": {
+        "big": "8 of 13",
+        "small": "emailed lots sold at or under the suggested bid (one finished auction so far)"
+      },
       "url": "",
       "linkText": "",
       "art": "auction",
@@ -249,7 +328,18 @@
       "show": true,
       "title": "Budget app",
       "kind": "Private app",
-      "text": "A personal replacement for Mint: imports bank statement files, sorts spending with rules that learn, nets out transfers between my own accounts, and projects the next six months. No bank logins, and it never touches the public internet.",
+      "headline": "Spending sorted and cash forecast, without handing over bank logins",
+      "text": "Imports bank statement files, sorts spending with rules that learn, nets out transfers between my own accounts, and projects the next six months.",
+      "uses": [
+        "Bookkeeping prep",
+        "Expense categorizing",
+        "Cash-flow forecasting",
+        "Data that stays in-house"
+      ],
+      "stat": {
+        "big": "0",
+        "small": "bank logins shared: it runs on a private network and never touches the public internet"
+      },
       "url": "",
       "linkText": "",
       "art": "budget",
@@ -259,7 +349,17 @@
       "show": true,
       "title": "WalkForwardEdge",
       "kind": "Public research record",
-      "text": "A public, honest record of machine-learning stock signals: every prediction is logged before the outcome is known and graded afterward, including the experiments that failed.",
+      "headline": "Testing an AI model honestly before anyone trusts it",
+      "text": "A public record of machine-learning stock signals: every prediction is logged before the outcome is known and graded afterward, and the experiments that failed stay on the record.",
+      "uses": [
+        "Checking a vendor's AI claims",
+        "Measuring a model after launch",
+        "Results you can't cherry-pick"
+      ],
+      "stat": {
+        "big": "220,000+",
+        "small": "predictions logged before the outcome was known, misses included"
+      },
       "url": "https://walkforwardedge.com",
       "linkText": "walkforwardedge.com",
       "art": "chart",
@@ -269,7 +369,17 @@
       "show": true,
       "title": "Job Match",
       "kind": "Job-search board",
-      "text": "I extended a friend's starter app into my own job-search board: a monthly budget for the job-listing service, commute and pay rules, pay estimates, and detection of where a job is really based.",
+      "headline": "Screening with free rules first, and a hard budget on lookups",
+      "text": "I extended a friend's starter app into my own job-search board: commute and pay rules, pay estimates, detection of where a job is really based, and a monthly budget for the job-listing service.",
+      "uses": [
+        "Applicant or lead screening",
+        "Rules before AI",
+        "Capped API spend"
+      ],
+      "stat": {
+        "big": "200",
+        "small": "job-listing lookups a month on the free plan; every refresh is planned to fit"
+      },
       "url": "",
       "linkText": "",
       "art": "jobs",
@@ -279,7 +389,13 @@
       "show": true,
       "title": "Sillito Sourdough",
       "kind": "Past project",
-      "text": "Online ordering site for my home micro-bakery: menu, pickup slots and order emails. The bakery is on pause.",
+      "headline": "Online ordering for a one-person food business",
+      "text": "Ordering site for my home micro-bakery: menu, pickup slots and order emails. The bakery is on pause.",
+      "uses": [
+        "Small food businesses",
+        "Pickup scheduling",
+        "Order emails"
+      ],
       "url": "https://sillitosourdough.org",
       "linkText": "sillitosourdough.org",
       "art": "bread",

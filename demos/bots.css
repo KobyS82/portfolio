@@ -1,4 +1,5 @@
-/* Styles for the "Watch one night" demo (demos/bots.js). Colours come from index.html's :root variables. */
+/* Styles for the "Watch one night" demo (demos/bots.js). Colours come from index.html's :root variables.
+   Box size: --bd-h (300px on computers, 230px on phones). Each box keeps its size; its cards scroll inside it. */
 .bd-head h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
 .bd-head p{color:var(--soft);margin:0 0 18px;max-width:70ch}
 .bd-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
@@ -16,10 +17,10 @@
 .bd-meter.over .bd-bar i{background:#f07a6a}
 .bd-meter.over .bd-mtxt b{color:#f07a6a}
 .bd-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
-.bd-col{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:170px}
+.bd-col{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:10px;height:var(--bd-h,300px);display:flex;flex-direction:column}
 .bd-col h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:2px 2px 10px;font-weight:500}
 .bd-col[data-col="2"]{border-color:rgba(110,231,200,.45);background:rgba(110,231,200,.05)}
-.bd-list{display:grid;gap:8px;align-content:start}
+.bd-list{display:grid;gap:8px;align-content:start;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .bd-empty{color:var(--line);text-align:center;padding:14px 0}
 .bd-card{background:#16223a;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13.5px;line-height:1.35;display:grid;gap:5px;will-change:transform}
 .bd-card.note{background:rgba(240,190,90,.1);border-color:rgba(240,190,90,.35);font-family:"Space Mono",monospace;font-size:12.5px}
@@ -32,11 +33,11 @@
 .bd-tag.work{background:rgba(110,231,200,.15);color:var(--mint);animation:bd-pulse 1.2s ease-in-out infinite alternate}
 @keyframes bd-pulse{from{opacity:.55}to{opacity:1}}
 .bd-btns{display:flex;gap:6px;flex-wrap:wrap}
-.bd-btns button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:32px}
+.bd-btns button{font:inherit;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:30px}
 .bd-btns button:first-child{border-color:var(--mint);color:var(--mint)}
 .bd-btns button:disabled{opacity:.4;cursor:default}
 .bd-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
-.bd-log{margin:0;padding:12px 14px 12px 34px;border:1px solid var(--line);border-radius:10px;min-height:120px;max-height:170px;overflow:auto;font-family:"Space Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--soft)}
+.bd-log{margin:0;padding:12px 14px 12px 34px;border:1px solid var(--line);border-radius:10px;height:170px;overflow:auto;font-family:"Space Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--soft)}
 .bd-log li.warn{color:#f07a6a}.bd-log li.good{color:var(--mint)}
 .bd-guard{border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .bd-guard h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 8px;font-weight:500}
@@ -46,7 +47,7 @@
 .bd-real{font-size:13.5px;color:var(--soft);margin:14px 0 0}
 @media (max-width:900px){
   .bd-board{grid-template-columns:1fr 1fr}
-  .bd-col[data-col="0"]{grid-column:1/-1;min-height:0}
-  .bd-col[data-col="2"]{grid-column:1/-1;min-height:0}
+  .bd-board{--bd-h:230px}
+  .bd-col[data-col="0"],.bd-col[data-col="2"]{grid-column:1/-1;height:150px}
   .bd-foot{grid-template-columns:1fr}
 }

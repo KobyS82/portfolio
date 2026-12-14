@@ -214,6 +214,15 @@ h2{font-size:clamp(34px,5vw,56px);margin-bottom:26px}
 .bx li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--t,var(--soft))}
 .bx p{font-size:13.5px;margin:0;line-height:1.45}
 .who{display:flex;flex-direction:column}
+.mapm{display:none}
+.mm-lab{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-top:6px}
+.mm-lab small{display:block;font-family:Poppins,sans-serif;letter-spacing:0;text-transform:none;color:var(--soft)}
+.lane{display:grid;gap:10px;padding:12px;border:1.5px dashed rgba(110,231,200,.35);border-radius:14px;background:rgba(3,10,14,.35)}
+.lane-door{display:flex;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.lane-door>span{color:var(--mint);font-size:18px;line-height:1}
+.lane-door b{color:var(--ink);font-weight:500}
+.lane-off{display:grid;gap:6px;padding-left:14px;border-left:2px dotted var(--line)}
+.lane-off>span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 /* Boot sequence, like old CRT screens warming up: every box fades in softly from dark; a few blink once on the way
    (KIND 'blink'), some take longer ('slow'), then their status lights come on. Then the arrows start (ARROWS_AFTER in drawMap).
    Which boxes wake first: WAKE in drawMap; how each wakes: KIND there. Speeds: --dur in .k-slow/.k-blink (2.4s otherwise). */
@@ -425,7 +434,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
 @media(max-width:820px){
   .aboutg,.labhead,.p,.blocks{grid-template-columns:minmax(0,1fr)}.portrait{max-width:260px}.p:nth-child(even) .art{order:0}
   .row{grid-template-columns:48px minmax(0,1fr)}.row p{grid-column:2}
-  .map{grid-template-columns:minmax(0,1fr)}.map>*{grid-column:1!important;grid-row:auto!important}.pcframe,.mh{display:none}
+  .map{display:none}.mapm{display:grid;gap:12px}
   .flow{width:2px;height:26px;justify-self:center;margin:0;background:repeating-linear-gradient(180deg,rgba(110,231,200,.55) 0 6px,transparent 6px 12px);background-size:2px 12px}
   .flow::after{right:auto;top:auto;bottom:-4px;left:-5px;border:6px solid transparent;border-top:8px solid var(--mint);border-bottom:0}.flow::before{display:none}
   .tl::before,.tl .fill{left:27px}.tl li{grid-template-columns:56px minmax(0,1fr);gap:16px}.tl .when{grid-column:2;grid-row:1;text-align:left;padding-top:0}.tl .badge{grid-row:1/3;grid-column:1}.tl li>div:last-child{grid-column:2}
@@ -510,6 +519,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     <p class="rv r" id="homelab"></p>
   </div>
   <div class="map" id="map" role="figure" aria-label="Diagram of the home server: who uses it, how they reach it, what runs on it, and what lives off the PC"></div>
+  <div class="mapm" id="mapM" role="figure" aria-label="Home server, phone layout: who uses it, then each way in and what runs behind it"></div>
   <p class="mapnote rv" id="mapNote"></p>
 </div></section>
 
@@ -638,6 +648,24 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     return h;
   }
 
+  // Phone version of the map (screens under 820px): who uses it, then one card per way in (door -> what runs -> off the PC).
+  // Same content.json "build.map" data as the big map; nothing extra to edit.
+  function drawMapPhone(m){
+    if(!m)return '';
+    const H=m.heads||[];
+    const bx=x=>`<div class="bx ${esc(x.tone||'plain')}">${x.title?`<b>${esc(x.title)}</b>`:''}${x.text?`<p>${esc(x.text)}</p>`:''}${x.items?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}</div>`;
+    let h=`<div class="mm-lab rv">${esc(H[0]||'')}</div><div class="rv">${bx({tone:'plain',items:m.who||[]})}</div>`;
+    h+=`<div class="mm-lab rv">${esc(H[2]||'')}${m.pcNote?` <small>${esc(m.pcNote)}</small>`:''}</div>`;
+    (m.rows||[]).forEach(r=>{
+      h+=`<div class="lane rv ${esc((r.pc&&r.pc.tone)||'plain')}">`;
+      if(r.door)h+=`<div class="lane-door"><span aria-hidden="true">&#8594;</span><div><b>${esc(r.door.title)}</b> ${esc(r.door.text||'')}</div></div>`;
+      if(r.pc)h+=bx(r.pc);
+      if(r.off)h+=`<div class="lane-off"><span>${esc(H[3]||'')}</span>${bx(r.off)}</div>`;
+      h+='</div>';
+    });
+    return h;
+  }
+
   function render(c){
     PV=!!c.preview; $('pv').hidden=!PV;
     FLAT=matchMedia('(max-width: 820px), (pointer: coarse)').matches; if(FLAT)root.classList.add('flat');
@@ -672,7 +700,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
     $('buildLead').textContent=b.lead;
     $('blocks').innerHTML=vis(b.blocks).map((t,i)=>`<div class="blk rv${hid(t)}"${d(i+1)}><span class="n">${pad(i)}${ico(t.icon)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('');
     $('homelab').textContent=b.homelab; $('diagCap').textContent=b.diagramCaption||'';
-    $('map').innerHTML=drawMap(b.map);
+    $('map').innerHTML=drawMap(b.map);$('mapM').innerHTML=drawMapPhone(b.map);
     $('mapNote').textContent=(b.map&&b.map.footnote)||'';
     const go=p=>safeUrl(p.url)?`<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkText||'Visit website')} ${ext}</a>`:'';
     if(c.workTitle)$('workTitle').textContent=c.workTitle;
@@ -748,8 +776,15 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       // Resting spots: the very top, every page's top, plus the bottom of any page taller than the screen.
       // Inside a tall page (Work, Experience) the wheel scrolls freely.
       const mx=maxY();stops=[0];zones=[];
-      panels.forEach((p,i)=>{if(!i)return;const a=Math.min(mx,tops[i]);stops.push(a);if(heights[i]>vh+4){const b=Math.min(mx,tops[i]+heights[i]-vh);stops.push(b);zones.push([a,b])}});
+      // A page only a little taller than the screen (under SLACK px, which is mostly its padding) gets no extra stop,
+      // so it doesn't cost three wheel clicks to move a few pixels.
+      const SLACK=48;
+      panels.forEach((p,i)=>{if(!i)return;const a=Math.min(mx,tops[i]);stops.push(a);if(heights[i]>vh+SLACK){const b=Math.min(mx,tops[i]+heights[i]-vh);stops.push(b);zones.push([a,b])}});
       stops=[...new Set(stops.map(Math.round))].sort((a,b)=>a-b);
+      // Where each reveal item really sits inside its page. Measured WITHOUT its animation offset (offsetTop ignores
+      // transforms): hidden rows start 90vh up and build blocks start out by the corners, so measuring the moved box
+      // would say "off screen" forever on small windows and those items would never appear.
+      watched.forEach(w=>{let y=0,e=w.el;const p=panels[w.i];while(e&&e!==p){y+=e.offsetTop;e=e.offsetParent}w.off=e===p?y:null;w.h=w.el.offsetHeight});
       tick();
     }
     const mapEl=$('map');
@@ -762,7 +797,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       const y=scrollY,mx=maxY(),atEnd=y>=mx-2;
       const pt=panels.map(p=>p.getBoundingClientRect().top);
       const mr=mapEl.getBoundingClientRect();
-      const wr=watched.map(w=>w.inMap?mr:w.el.getBoundingClientRect());   // everything in the map appears together
+      const wr=watched.map(w=>w.inMap?mr:w.off!=null?{top:pt[w.i]+w.off,bottom:pt[w.i]+w.off+w.h}:w.el.getBoundingClientRect());   // everything in the map appears together
       const sr=MOVE&&!FLAT?speeds.map(el=>el.getBoundingClientRect()):[];
       const kr=kw.getBoundingClientRect(),tr=tl.getBoundingClientRect();
       // WRITE.
@@ -774,7 +809,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       toTop.classList.toggle('on',y>vh*.8);
       { const sl=pt[panels.length-1]>1; if(sl!==lastSliding){lastSliding=sl;panels[panels.length-1].classList.toggle('sliding',sl)} }
       watched.forEach(({el,i},j)=>{
-        const r=wr[j],c=cover[i]||0,tall=heights[i]>vh+4;
+        const r=wr[j],c=FLAT?0:cover[i]||0,tall=heights[i]>vh+4;   // phones: pages don't stack, so "covered" means nothing there
         let show,hide;
         if(!tall){show=pt[i]<vh*.4&&c<.6;hide=pt[i]>vh*.95||c>.97}                              // one-screen page: all together as it arrives
         else{show=(r.top<vh*(r===mr?.8:.9)||atEnd)&&r.bottom>0&&c<.6;hide=r.top>vh||r.bottom<0||c>.97}     // long page: item by item

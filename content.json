@@ -309,8 +309,8 @@
       "show": true,
       "title": "Auction Watch",
       "kind": "Automation",
-      "headline": "A morning shortlist instead of hours of scrolling",
-      "text": "Every morning it checks two local auction sites, prices every lot from about 40,000 past sales, and emails a short list with a suggested max bid.",
+      "headline": "Skip the scroll: only the lots worth bidding on",
+      "text": "Local auction sites list thousands of lots a week. Instead of scrolling through all of them, I get one email each morning: it checks two sites, picks out the lots that match what I'm looking for, prices each one from about 40,000 past sales, and suggests a max bid.",
       "uses": [
         "Resale sourcing",
         "Procurement",
@@ -339,8 +339,8 @@
         "Data that stays in-house"
       ],
       "stat": {
-        "big": "0",
-        "small": "bank logins shared: it runs on a private network and never touches the public internet"
+        "big": "None",
+        "small": "of my bank logins are handed over: it imports statement files, runs on a private network and never touches the public internet"
       },
       "url": "",
       "linkText": "",

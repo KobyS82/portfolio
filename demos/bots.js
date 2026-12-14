@@ -59,14 +59,23 @@
     return `<div class="bd-card" data-id="${esc(t.id)}"><span class="bd-t">${esc(t.title)}</span>${cost || file ? `<span class="bd-meta">${cost}${file}</span>` : ''}${extra}</div>`;
   }
   function draw() {
-    const before = new Map([...box.querySelectorAll('.bd-card')].map(el => [el.dataset.id, el.getBoundingClientRect()]));
+    const colOf = el => lists.indexOf(el.parentElement);
+    const before = new Map([...box.querySelectorAll('.bd-card')].map(el => [el.dataset.id, { r: el.getBoundingClientRect(), col: colOf(el) }]));
     const cols = [S.inbox, S.queue, S.agent ? [S.agent] : [], S.review, S.checked];
     lists.forEach((l, i) => { l.innerHTML = cols[i].map(t => card(t, i)).join('') || '<div class="bd-empty">-</div>'; });
+    // a card that just arrived in a box scrolls into view inside that box (the box itself never changes size)
+    box.querySelectorAll('.bd-card').forEach(el => { const b = before.get(el.dataset.id); if (!b || b.col !== colOf(el)) { const l = el.parentElement; l.scrollTop = Math.max(0, el.offsetTop - l.clientHeight + el.offsetHeight + 8); } });
     if (opt.motion) box.querySelectorAll('.bd-card').forEach(el => {
-      const r0 = before.get(el.dataset.id), r1 = el.getBoundingClientRect();
+      const r0 = before.get(el.dataset.id)?.r, r1 = el.getBoundingClientRect();
       if (!r0) { el.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' }); return; }
-      const dx = r0.left - r1.left, dy = r0.top - r1.top;
-      if (Math.abs(dx) + Math.abs(dy) > 1) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      const dx = r1.left - r0.left, dy = r1.top - r0.top;
+      if (Math.abs(dx) + Math.abs(dy) < 2) return;
+      if (Math.abs(dx) < 2) { el.animate([{ transform: `translateY(${-dy}px)` }, { transform: 'none' }], { duration: 450, easing: 'ease-out' }); return; }   // same box: just slide
+      // Moving to another box: the boxes scroll, so they would clip the card. Fly a floating copy over the board instead.
+      const g = el.cloneNode(true);
+      Object.assign(g.style, { position: 'fixed', left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', margin: 0, zIndex: 5, pointerEvents: 'none', boxShadow: '0 18px 40px -12px rgba(0,0,0,.7)' });
+      box.append(g); el.style.visibility = 'hidden';
+      g.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px)` }], { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => { g.remove(); el.style.visibility = ''; };
     });
     // meter + controls
     const over = S.spent >= S.cap;

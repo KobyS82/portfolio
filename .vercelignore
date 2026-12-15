@@ -8,3 +8,5 @@ assets/homelab-diagram.svg
 .vercel
 .gitignore
 .vercelignore
+tools/
+__pycache__/

@@ -726,6 +726,10 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       const mx=maxY();stops=[0];zones=[];
       panels.forEach((p,i)=>{if(!i)return;const a=Math.min(mx,tops[i]);stops.push(a);if(heights[i]>vh+4){const b=Math.min(mx,tops[i]+heights[i]-vh);stops.push(b);zones.push([a,b])}});
       stops=[...new Set(stops.map(Math.round))].sort((a,b)=>a-b);
+      // Where each reveal item really sits inside its page. Measured WITHOUT its animation offset (offsetTop ignores
+      // transforms): hidden rows start 90vh up and build blocks start out by the corners, so measuring the moved box
+      // would say "off screen" forever on small windows and those items would never appear.
+      watched.forEach(w=>{let y=0,e=w.el;const p=panels[w.i];while(e&&e!==p){y+=e.offsetTop;e=e.offsetParent}w.off=e===p?y:null;w.h=w.el.offsetHeight});
       tick();
     }
     const mapEl=$('map');
@@ -738,7 +742,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       const y=scrollY,mx=maxY(),atEnd=y>=mx-2;
       const pt=panels.map(p=>p.getBoundingClientRect().top);
       const mr=mapEl.getBoundingClientRect();
-      const wr=watched.map(w=>w.inMap?mr:w.el.getBoundingClientRect());   // everything in the map appears together
+      const wr=watched.map(w=>w.inMap?mr:w.off!=null?{top:pt[w.i]+w.off,bottom:pt[w.i]+w.off+w.h}:w.el.getBoundingClientRect());   // everything in the map appears together
       const sr=MOVE&&!FLAT?speeds.map(el=>el.getBoundingClientRect()):[];
       const kr=kw.getBoundingClientRect(),tr=tl.getBoundingClientRect();
       // WRITE.
@@ -750,7 +754,7 @@ footer{padding-top:20px;color:var(--soft);font-size:14px}
       toTop.classList.toggle('on',y>vh*.8);
       { const sl=pt[panels.length-1]>1; if(sl!==lastSliding){lastSliding=sl;panels[panels.length-1].classList.toggle('sliding',sl)} }
       watched.forEach(({el,i},j)=>{
-        const r=wr[j],c=cover[i]||0,tall=heights[i]>vh+4;
+        const r=wr[j],c=FLAT?0:cover[i]||0,tall=heights[i]>vh+4;
         let show,hide;
         if(!tall){show=pt[i]<vh*.4&&c<.6;hide=pt[i]>vh*.95||c>.97}                              // one-screen page: all together as it arrives
         else{show=(r.top<vh*(r===mr?.8:.9)||atEnd)&&r.bottom>0&&c<.6;hide=r.top>vh||r.bottom<0||c>.97}     // long page: item by item

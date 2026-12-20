@@ -263,6 +263,28 @@
   "projects": [
     {
       "show": true,
+      "title": "Lead intake",
+      "kind": "Automation, public code",
+      "headline": "Urgent leads get seen first, not buried under spam",
+      "text": "A web form feeds an AI step that tags each lead hot, warm, cold or spam and says why. It saves the lead to HubSpot, updates a returning contact instead of adding it twice, emails an alert for hot ones and sends a weekly summary every Monday. Built with n8n and Claude.",
+      "uses": [
+        "Service-business inquiries",
+        "Sales lead triage",
+        "CRM cleanup",
+        "Support inbox sorting"
+      ],
+      "stat": {
+        "big": "10 of 10",
+        "small": "hot leads caught in a test run of 30 made-up submissions (9 of 10 on the first try)"
+      },
+      "url": "https://github.com/KobyS82/lead-intake-ai-score",
+      "linkText": "Code and results on GitHub",
+      "art": "web",
+      "icons": [],
+      "image": "assets/shot-leads.jpg"
+    },
+    {
+      "show": true,
       "title": "Chore app",
       "kind": "Live app, used daily",
       "headline": "Recurring work that doesn't get dropped",

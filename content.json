@@ -307,6 +307,28 @@
     },
     {
       "show": true,
+      "title": "AI spend report",
+      "kind": "Automation, public code",
+      "headline": "Spot wasted AI spend each week, not when the bill arrives",
+      "text": "Every Monday it emails what a team spent on AI, by task, person and model. It warns about a likely stuck loop, an expensive model on a cheap task, and a monthly cap that is getting close. It needs no AI step, and the rules change in one settings box. It runs on made-up usage data. Built with n8n.",
+      "uses": [
+        "AI budget owners",
+        "IT and operations",
+        "Agency client costs",
+        "Finance check-ins"
+      ],
+      "stat": {
+        "big": "$18.27",
+        "small": "looping-script cost flagged, out of a $23.42 week, in test data with the loop planted on purpose"
+      },
+      "url": "https://github.com/KobyS82/ai-spend-report",
+      "linkText": "Code, results and demo video on GitHub",
+      "art": "web",
+      "icons": [],
+      "image": "assets/shot-spend.jpg"
+    },
+    {
+      "show": true,
       "title": "Chore app",
       "kind": "Live app, used daily",
       "headline": "Recurring work that doesn't get dropped",

@@ -285,6 +285,28 @@
     },
     {
       "show": true,
+      "title": "Inbox triage",
+      "kind": "Automation, public code",
+      "headline": "Urgent emails first, in one daily summary",
+      "text": "An AI step reads each email, labels it lead, billing, support, newsletter or spam, and flags what needs a reply or can't wait. It then emails one digest per day. It runs by hand on 40 fake test emails, not a live inbox. Built with n8n and Claude.",
+      "uses": [
+        "Small-office inboxes",
+        "Shared support mailboxes",
+        "Catching new leads",
+        "Morning briefings"
+      ],
+      "stat": {
+        "big": "39 of 40",
+        "small": "labels matched my answer key on 40 fake emails, after one prompt change tested on the same set (38 on the first run)"
+      },
+      "url": "https://github.com/KobyS82/inbox-triage-digest",
+      "linkText": "Code, results and demo video on GitHub",
+      "art": "web",
+      "icons": [],
+      "image": "assets/shot-inbox.jpg"
+    },
+    {
+      "show": true,
       "title": "Chore app",
       "kind": "Live app, used daily",
       "headline": "Recurring work that doesn't get dropped",

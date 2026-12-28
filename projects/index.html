@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything Koby Sillito has built</title>
+<meta name="description" content="Automations, apps, websites and games by Koby Sillito, all on one page.">
+<meta property="og:title" content="Everything Koby Sillito has built">
+<meta property="og:description" content="Automations, apps, websites and games, all on one page. Some you can play with right there.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://koby-sillito.vercel.app/projects/preview.jpg">
+<meta property="og:url" content="https://koby-sillito.vercel.app/projects/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Mono&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the projects</a>
+<header>
+  <nav class="wrap top" aria-label="Site">
+    <a class="logo" href="../" aria-label="Koby Sillito, home">k<b>.</b></a>
+    <span><a href="../#about">About</a><a href="../#contact">Contact</a></span>
+  </nav>
+  <div class="wrap intro">
+    <div>
+      <h1 id="title">Everything I've built</h1>
+      <p id="lead"></p>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</header>
+<main>
+  <section class="wrap" aria-label="Projects">
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid" tabindex="-1"></div>
+    <p id="err" hidden>The project list could not load. Try refreshing, or see <a href="https://github.com/KobyS82">github.com/KobyS82</a>.</p>
+  </section>
+  <section class="early">
+    <div class="wrap">
+      <h2 id="smallTitle"></h2>
+      <p id="smallLead"></p>
+      <ul id="small"></ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <h2 id="contactTitle">Let's talk.</h2>
+  <div id="links"></div>
+</div></footer>
+<dialog class="detail" id="detail" aria-labelledby="dTitle"><button class="x" type="button" aria-label="Close">&times;</button><div id="detailBody"></div></dialog>
+<dialog class="demo" id="demo" aria-label="Interactive demo"><button class="x" type="button" aria-label="Close">&times;</button><div id="demoBody"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

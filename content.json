@@ -259,11 +259,17 @@
     }
   },
   "workTitle": "Built for real problems",
+  "allWork": {
+    "show": true,
+    "text": "See everything I've built",
+    "url": "projects/"
+  },
   "usesLabel": "Where a business uses this",
   "projects": [
     {
       "show": true,
       "title": "Missed-call text-back",
+      "group": "auto",
       "kind": "Interactive demo",
       "headline": "A missed call gets an answer in seconds, not a lost customer",
       "text": "When a small shop can't pick up, the caller gets a text in the shop's own words and the owner gets a short list of who to call back. Put any shop's name on the sign, call it, and play both sides. The rules are real; the calls and texts are pretend until carrier sign-up is done.",
@@ -288,6 +294,7 @@
 {
       "show": true,
       "title": "Lead intake",
+      "group": "auto",
       "kind": "Automation, public code",
       "headline": "Urgent leads get seen first, not buried under spam",
       "text": "A web form feeds an AI step that tags each lead hot, warm, cold or spam and says why. It saves the lead to HubSpot, updates a returning contact instead of adding it twice, emails an alert for hot ones and sends a weekly summary every Monday. Built with n8n and Claude.",
@@ -310,6 +317,7 @@
     {
       "show": true,
       "title": "Inbox triage",
+      "group": "auto",
       "kind": "Automation, public code",
       "headline": "Urgent emails first, in one daily summary",
       "text": "An AI step reads each email, labels it lead, billing, support, newsletter or spam, and flags what needs a reply or can't wait. It then emails one digest per day. It runs by hand on 40 fake test emails, not a live inbox. Built with n8n and Claude.",
@@ -332,6 +340,7 @@
     {
       "show": true,
       "title": "AI spend report",
+      "group": "auto",
       "kind": "Automation, public code",
       "headline": "Spot wasted AI spend each week, not when the bill arrives",
       "text": "Every Monday it emails what a team spent on AI, by task, person and model. It warns about a likely stuck loop, an expensive model on a cheap task, and a monthly cap that is getting close. It needs no AI step, and the rules change in one settings box. It runs on made-up usage data. Built with n8n.",
@@ -354,6 +363,7 @@
     {
       "show": true,
       "title": "Chore app",
+      "group": "apps",
       "kind": "Live app, used daily",
       "headline": "Recurring work that doesn't get dropped",
       "text": "Each person opens the app on their phone and sees only their own jobs for the week. Email reminders go out on a schedule, and a plain admin page lets a non-technical person change tasks, reminder days and email wording without a developer.",
@@ -375,6 +385,8 @@
     {
       "show": true,
       "title": "Night bots",
+      "group": "auto",
+      "tile": "assets/shot-bots.jpg",
       "kind": "AI agent queue",
       "headline": "An overnight AI back office, with a budget and a human sign-off",
       "text": "While I sleep, an AI agent works through a queue of research and drafting tasks. It can read and search but only writes drafts; every result waits for me to check it. A weekly planner re-ranks the queue, I add tasks by writing plain notes in an inbox, and each run's cost is logged against a weekly cap.",
@@ -398,6 +410,7 @@
     {
       "show": true,
       "title": "Auction Watch",
+      "group": "auto",
       "kind": "Automation",
       "headline": "Skip the scroll: only the lots worth bidding on",
       "text": "Local auction sites list thousands of lots a week. Instead of scrolling through all of them, I get one email each morning: it checks two sites, picks out the lots that match what I'm looking for, prices each one from about 40,000 past sales, and suggests a max bid.",
@@ -419,6 +432,7 @@
     {
       "show": true,
       "title": "Budget app",
+      "group": "apps",
       "kind": "Private app",
       "headline": "Spending sorted and cash forecast, without handing over bank logins",
       "text": "Imports bank statement files, sorts spending with rules that learn, nets out transfers between my own accounts, and projects the next six months.",
@@ -440,6 +454,7 @@
     {
       "show": true,
       "title": "WalkForwardEdge",
+      "group": "apps",
       "kind": "Public research record",
       "headline": "Testing an AI model honestly before anyone trusts it",
       "text": "A public record of machine-learning stock signals: every prediction is logged before the outcome is known and graded afterward, and the experiments that failed stay on the record.",
@@ -460,6 +475,7 @@
     {
       "show": true,
       "title": "Job Match",
+      "group": "apps",
       "kind": "Job-search board",
       "headline": "Screening with free rules first, and a hard budget on lookups",
       "text": "I extended a friend's starter app into my own job-search board: commute and pay rules, pay estimates, detection of where a job is really based, and a monthly budget for the job-listing service.",
@@ -480,6 +496,7 @@
     {
       "show": true,
       "title": "Sillito Sourdough",
+      "group": "web",
       "kind": "Past project",
       "headline": "Online ordering for a one-person food business",
       "text": "Ordering site for my home micro-bakery: menu, pickup slots and order emails. The bakery is on pause.",
@@ -498,6 +515,8 @@
     {
       "show": true,
       "title": "GMTK Game Jam 2023 entry",
+      "group": "games",
+      "tile": "assets/shot-asteroid.jpg",
       "text": "A 48-hour game jam with a team of four, in Godot. I made the most commits on the team.",
       "url": "https://github.com/Starlogic-Studios/Game-Jam-2023",
       "linkText": "Source on GitHub",
@@ -506,6 +525,7 @@
     {
       "show": true,
       "title": "Butter Buster",
+      "group": "games",
       "text": "A 2D platformer in Godot 4 with Starlogic Studios. I wrote most of the code (23 of 29 commits).",
       "url": "",
       "linkText": "",

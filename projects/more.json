@@ -1,0 +1,79 @@
+{
+  "_help": "Words and extra projects for the Everything page. The main projects come from ../content.json by themselves (their \"group\" picks the filter, \"tile\" is an optional picture used only on this page). \"headerPictures\" = the three pictures at the top, last one in front. Add a smaller project: copy a block in \"items\". Add a one-line one: copy a line in \"small\". \"show\": false hides a line on the page, but the file is still public.",
+  "title": "Everything I've built",
+  "lead": "Automations, apps, websites and games. Tap any project for the full story, or play the ones marked \"Try it\".",
+  "headerPictures": ["assets/shot-bread.jpg", "assets/shot-asteroid.jpg", "assets/shot-missed.jpg"],
+  "groups": [
+    { "id": "all", "label": "All" },
+    { "id": "try", "label": "Try it now" },
+    { "id": "auto", "label": "AI and automation" },
+    { "id": "apps", "label": "Apps" },
+    { "id": "web", "label": "Websites" },
+    { "id": "games", "label": "Games" }
+  ],
+  "items": [
+    {
+      "show": true,
+      "title": "Home server",
+      "group": "apps",
+      "kind": "Runs every day",
+      "headline": "Paid services replaced with ones I host myself",
+      "text": "A photo library, password manager, audiobook server and status page with alerts, running on Docker. A secure tunnel covers what needs outside access, a private network covers the rest, and backups run every night.",
+      "page": "../#build",
+      "pageText": "See how it fits together"
+    },
+    {
+      "show": true,
+      "title": "D&D Character Generator",
+      "group": "web",
+      "kind": "Team project, 2023",
+      "headline": "Roll a character in the browser",
+      "text": "A React web app for making Dungeons & Dragons characters. Team of six: I was project manager and built the login front end.",
+      "tile": "assets/shot-dnd.jpg",
+      "url": "https://character-generator-tawny.vercel.app",
+      "linkText": "Open the site",
+      "try": true,
+      "code": "https://github.com/KobyS82/character-generator"
+    },
+    {
+      "show": true,
+      "title": "Pong Remake",
+      "group": "games",
+      "kind": "Solo, Godot",
+      "headline": "The classic, remade in Godot",
+      "text": "My recreation of Pong, made while learning the engine.",
+      "tile": "assets/shot-pong.jpg",
+      "url": "https://the-kobes.itch.io/pong-recreation",
+      "linkText": "Open on itch.io",
+      "try": true,
+      "code": "https://github.com/KobyS82/Pong-Remake"
+    },
+    {
+      "show": true,
+      "title": "This website",
+      "group": "web",
+      "kind": "Public code",
+      "headline": "Plain HTML, no build step",
+      "text": "Every word lives in a small settings file, so the site can be changed without touching the code.",
+      "url": "https://github.com/KobyS82/portfolio",
+      "linkText": "Code on GitHub"
+    }
+  ],
+  "smallTitle": "Where I started",
+  "smallLead": "Coding boot camp work and early game experiments, 2022 to 2023.",
+  "small": [
+    { "show": true, "title": "Text Editor", "text": "Installs and works offline", "url": "https://github.com/KobyS82/Text-Editor" },
+    { "show": true, "title": "Social Network API", "text": "Users, thoughts and reactions", "url": "https://github.com/KobyS82/Social-Network-API" },
+    { "show": true, "title": "Employee Tracker", "text": "Command-line staff database, MySQL", "url": "https://github.com/KobyS82/Employee-Tracker" },
+    { "show": true, "title": "E-Commerce back end", "text": "Store database and routes", "url": "https://github.com/KobyS82/E-Commerce" },
+    { "show": true, "title": "Tech Blog", "text": "Posts and comments", "url": "https://github.com/KobyS82/Tech-Blog" },
+    { "show": true, "title": "Note Taker", "text": "Saves notes with a small server", "url": "https://github.com/KobyS82/Note-Taker" },
+    { "show": true, "title": "Team Profile Generator", "text": "Answers in, web page out", "url": "https://github.com/KobyS82/Team-Profile-Generator" },
+    { "show": true, "title": "Weather Dashboard", "text": "Forecasts from a weather service", "url": "https://github.com/KobyS82/Weather-Dashboard" },
+    { "show": true, "title": "Work Day Scheduler", "text": "Hour-by-hour day planner", "url": "https://github.com/KobyS82/Work-Day-Scheduler" },
+    { "show": true, "title": "Password Generator", "text": "Pick a length and character types", "url": "https://github.com/KobyS82/Password-Generator" },
+    { "show": true, "title": "Platformer", "text": "Learning jumps and animation, Godot", "url": "https://github.com/KobyS82/Platformer" },
+    { "show": true, "title": "Shooter", "text": "Built from a tutorial, Godot", "url": "https://github.com/KobyS82/Shooter-Tutorial" },
+    { "show": true, "title": "First Unreal Game", "text": "My first Unreal Engine project", "url": "https://github.com/KobyS82/First-Unreal-Game" }
+  ]
+}

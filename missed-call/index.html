@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-call text-back</title>
+<meta name="claude:search" content="Interactive demo of a missed-call text-back service for small shops. Put your shop's name on an illustrated storefront, call it, and watch the caller get a text while the lead lands on the owner's phone. Has a missed-call calculator, a wording editor and buttons that test each rule. Also known as a missed call auto-reply or lead catcher.">
+<meta name="description" content="Put your shop's name on the sign, call it, and see what happens when nobody can pick up.">
+<meta property="og:title" content="What happens when your shop misses a call?">
+<meta property="og:description" content="Put your shop's name on the sign, call it, and find out.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://koby-sillito.vercel.app/missed-call/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f46c7'/%3E%3Cpath d='M7 8h18v12H15l-5 5v-5H7z' fill='%23ffcb3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Figtree:wght@400;600;700;800&family=Lilita+One&family=Yellowtail&family=Bungee&family=Chango&family=Bowlby+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-kind="repair" data-open="true">
+<a class="skip" href="#stage">Skip to the demo</a>
+<header class="nav">
+  <a class="home" id="home" href="https://koby-sillito.vercel.app/">Home</a>
+  <nav aria-label="Page">
+    <a href="#math">What it's worth</a>
+    <a href="#rules">Test it</a>
+    <a href="#words">Your words</a>
+    <a href="#setup">Going live</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <svg class="sky" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="stars"><circle cx="330" cy="40" r="2.5"/><circle cx="560" cy="66" r="2"/><circle cx="690" cy="30" r="3"/><circle cx="1000" cy="62" r="2"/><circle cx="1420" cy="170" r="3"/><circle cx="24" cy="150" r="2.5"/><circle cx="18" cy="420" r="2"/><circle cx="1428" cy="380" r="2"/></g>
+    <circle class="sun" cx="560" cy="520" r="190"/>
+    <path class="town far" d="M0 800V560h90v-60h110v90h70v-140l70-50 70 50v110h120v-70h90v100h110V480h140v90h100v-130h120v110h90v-60h120v70h140v260z"/>
+    <path class="town" d="M0 800V650h140v-50h100v80h160v-90l60-44 60 44v80h180v-60h120v50h220v-90h120v70h180v-50h100v210z"/>
+  </svg>
+
+  <div class="pitch">
+    <h1>You missed the call. They still got an answer.</h1>
+    <p class="lead">When you can't pick up, the caller gets a text from your shop in seconds, and you get them on a short list to call back. Put your shop on the sign and try it.</p>
+    <form id="maker" autocomplete="off">
+      <label for="shop-name">Your shop's name</label>
+      <input id="shop-name" type="text" maxlength="28" placeholder="Blue Door Plumbing">
+      <fieldset>
+        <legend>What kind of shop?</legend>
+        <div class="chips" id="kinds"></div>
+      </fieldset>
+      <div class="go">
+        <button class="btn" id="call" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4.5-2.2 1.7a12 12 0 0 0 5.5 5.5l1.7-2.2L21 14v3a3 3 0 0 1-3 3A15 15 0 0 1 4 6a3 3 0 0 1 3-3z"/></svg><span>Call the shop</span></button>
+        <button class="btn quiet" id="flip" type="button">Try it after closing</button>
+      </div>
+      <p class="fine">A working demo with pretend people. No real calls or texts.</p>
+      <p class="extras"><button class="link" id="sound" type="button" aria-pressed="false">Turn the ringer on</button><button class="link" id="share" type="button" hidden>Copy a link with this shop</button></p>
+    </form>
+  </div>
+
+  <div class="stage" id="stage" tabindex="-1" role="group" aria-label="The shop, with the caller's phone and your phone">
+    <div class="sign"><span id="sign"></span></div>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="tabs" role="group" aria-label="Which phone to show">
+      <button id="tab-caller" type="button" aria-pressed="true">Caller's phone</button>
+      <button id="tab-owner" type="button" aria-pressed="false">Your phone<i id="badge" hidden></i></button>
+    </div>
+    <div class="front" data-show="caller">
+      <div class="window" id="pane-caller">
+        <div class="phone"><div class="screen" id="caller"></div></div>
+        <p class="sill">The caller's phone</p>
+      </div>
+      <div class="door" aria-hidden="true">
+        <div class="glass"><b class="plate" id="plate"></b></div>
+        <i class="knob"></i>
+      </div>
+      <div class="window" id="pane-owner">
+        <div class="phone"><div class="screen" id="owner"></div></div>
+        <p class="sill">Your phone</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="log">
+    <h2>What it did, and why</h2>
+    <ol id="log" aria-live="polite"></ol>
+  </div>
+</section>
+
+<section class="math" id="math">
+  <div class="wrap">
+    <div class="ask">
+      <h2>Most people don't leave a voicemail</h2>
+      <p>Phone company Quo looked at over 18 million missed calls. Only 15% of callers left a message. The rest just hung up.</p>
+      <label for="per-week"><span>Calls you miss in a week</span><output id="per-week-out"></output></label>
+      <input id="per-week" type="range" min="1" max="30" value="6">
+      <label for="worth"><span id="worth-label"></span><output id="worth-out"></output></label>
+      <input id="worth" type="range" min="20" max="1500" step="5">
+    </div>
+    <div class="answer">
+      <p class="big" id="silent"></p>
+      <div class="calls" id="calls" aria-hidden="true"></div>
+      <p class="keyline"><span><i class="voice"></i>left a voicemail</span><span><i></i>hung up</span></p>
+      <p class="back" id="back"></p>
+      <p class="fine">Not every missed call is a new customer, so this counts just one. Source: <a href="https://www.quo.com/blog/why-callers-dont-leave-voicemail/">Quo, July to September 2026</a>, calls to its own customers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap">
+    <h2>Go ahead, try to break it</h2>
+    <p class="lead">Each button plays out on the shop above, using the real rules.</p>
+    <ul id="tries"></ul>
+  </div>
+</section>
+
+<section class="words" id="words">
+  <div class="wrap">
+    <h2>It says what you'd say</h2>
+    <p class="lead">Pick a style and change any word. No AI writes to your customers. They only get words you approved.</p>
+    <div class="tones" id="tones" role="group" aria-label="Style"></div>
+    <div class="edits">
+      <div>
+        <label for="text-open">When you're open but busy</label>
+        <textarea id="text-open" rows="5" maxlength="320"></textarea>
+        <p class="count" id="count-open" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="text-closed">When you're closed</label>
+        <textarea id="text-closed" rows="5" maxlength="320"></textarea>
+        <p class="count" id="count-closed" aria-live="polite"></p>
+      </div>
+    </div>
+    <button class="btn" id="try-words" type="button">Call the shop with these words</button>
+  </div>
+</section>
+
+<section class="setup" id="setup">
+  <div class="wrap">
+    <h2>How going live would work</h2>
+    <ol>
+      <li><b>You approve the words</b><p>One short page on your phone: shop name, hours, and the texts you just saw.</p></li>
+      <li><b>Phone companies approve your shop</b><p>Every business has to register before it can text this way. That can take days or a few weeks, and the paperwork is done for you.</p></li>
+      <li><b>Missed calls get forwarded</b><p>You keep your number. Your phone rings like always, and only the calls you don't answer go to the text line.</p></li>
+      <li><b>You test it, then switch it on</b><p>Call your own shop and see it work first. One switch turns it off again.</p></li>
+    </ol>
+    <div class="faq">
+      <details><summary>Will this annoy people?</summary><p>They called you and they get one text. Calling twice in a day doesn't send a second one, and STOP ends it for good.</p></details>
+      <details><summary>What if they call from a landline?</summary><p>A landline can't get texts. The call still shows up on your list, so you can ring them back.</p></details>
+      <details><summary>Is a robot going to talk to my customers?</summary><p>No. It sends your text and one short thank-you. After that it's you and them.</p></details>
+      <details><summary>Can I get it today?</summary><p>Not yet. This page is a working demo of the rules and the screens. Real texting is the next step, so asking now puts you among the first shops.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Want this for <span id="end-name"></span>?</h2>
+    <a class="btn" id="contact" href="https://koby-sillito.vercel.app/#contact">Ask about it</a>
+    <button class="btn quiet" id="again" type="button">Play with it again</button>
+  </div>
+</section>
+</main>
+<p class="toast" id="toast" role="status" hidden></p>
+<noscript><p class="failed">This demo needs JavaScript turned on.</p></noscript>
+<p class="failed" id="failed" role="alert" hidden>The demo couldn't load. Please refresh the page.</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -263,6 +263,30 @@
   "projects": [
     {
       "show": true,
+      "title": "Missed-call text-back",
+      "kind": "Interactive demo",
+      "headline": "A missed call gets an answer in seconds, not a lost customer",
+      "text": "When a small shop can't pick up, the caller gets a text in the shop's own words and the owner gets a short list of who to call back. Put any shop's name on the sign, call it, and play both sides. The rules are real; the calls and texts are pretend until carrier sign-up is done.",
+      "uses": [
+        "Plumbers and repair shops",
+        "Salons and barbers",
+        "Auto shops",
+        "Any shop with busy hands"
+      ],
+      "stat": {
+        "big": "6 ways",
+        "small": "to try to break it, each one a button on the page: call twice, say STOP, call at night and more"
+      },
+      "page": "missed-call/",
+      "pageText": "Call the shop",
+      "url": "",
+      "linkText": "",
+      "art": "web",
+      "icons": [],
+      "image": "assets/shot-missed.jpg"
+    },
+{
+      "show": true,
       "title": "Lead intake",
       "kind": "Automation, public code",
       "headline": "Urgent leads get seen first, not buried under spam",

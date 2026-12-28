@@ -1,0 +1,85 @@
+{
+  "_help": "Every word, shop and number on the missed-call page. Edit text between the quotes. In messages, {shop} {owner} {busy} {ask} {opens} fill in by themselves. Hours use the 24-hour clock. Made-up shops and people only: this file is public.",
+  "contact": { "text": "Ask Koby about it", "url": "https://koby-sillito.vercel.app/#contact" },
+  "home": { "text": "Koby Sillito", "url": "https://koby-sillito.vercel.app/" },
+  "startKind": "repair",
+  "ringSeconds": 5,
+  "textDelaySeconds": 3,
+  "rules": {
+    "quietHoursBetweenTexts": 24,
+    "stopWords": ["stop", "stopall", "unsubscribe", "cancel", "end", "quit", "revoke", "opt out", "optout"],
+    "startWords": ["start", "unstop"],
+    "helpWords": ["help", "info"]
+  },
+  "kinds": {
+    "repair": {
+      "label": "Home repair", "name": "Blue Door Plumbing", "owner": "Pat", "opens": "8am", "closes": "5pm",
+      "busy": "on a job", "ask": "What do you need a hand with?", "scene": "Pat is under a sink",
+      "job": 350, "jobLabel": "a typical job",
+      "replies": ["My water heater quit", "Do you do free quotes?", "There's water everywhere, it's an emergency"],
+      "ownerReplies": ["I can be there at 3 today", "Yes, quotes are free"],
+      "urgent": ["emergency", "flood", "flooding", "burst", "gas", "water everywhere", "urgent", "asap"],
+      "earlier": { "name": "Maria", "need": "Dripping kitchen tap", "at": "9:12 am" }
+    },
+    "salon": {
+      "label": "Salon", "name": "Golden Hour Hair", "owner": "Jess", "opens": "9am", "closes": "6pm",
+      "busy": "with a client", "ask": "What would you like to book?", "scene": "Jess is mid-haircut",
+      "job": 90, "jobLabel": "a typical visit",
+      "replies": ["Any space for a cut on Friday?", "How much is a color?", "Running late for my 2:00, so sorry, it's urgent"],
+      "ownerReplies": ["Friday at 4 is open. Want it?", "Color starts at $95"],
+      "urgent": ["urgent", "running late", "asap", "emergency", "allergic"],
+      "earlier": { "name": "Priya", "need": "Bridal trial, two people", "at": "10:05 am" }
+    },
+    "garage": {
+      "label": "Auto shop", "name": "Two Brothers Garage", "owner": "Luis", "opens": "7am", "closes": "5pm",
+      "busy": "under a car", "ask": "What's going on with your car?", "scene": "Luis is under a truck",
+      "job": 420, "jobLabel": "a typical repair",
+      "replies": ["My brakes are squealing", "How much is an oil change?", "I'm stranded on the highway"],
+      "ownerReplies": ["Bring it in tomorrow at 8", "Oil change is $65, no appointment"],
+      "urgent": ["stranded", "smoke", "broke down", "accident", "emergency", "urgent", "asap"],
+      "earlier": { "name": "Dwayne", "need": "Check engine light", "at": "8:40 am" }
+    },
+    "bakery": {
+      "label": "Bakery", "name": "Sunday Crumb", "owner": "Nora", "opens": "6am", "closes": "2pm",
+      "busy": "elbow-deep in dough", "ask": "What can we make for you?", "scene": "Nora is elbow-deep in dough",
+      "job": 85, "jobLabel": "a typical order",
+      "replies": ["Can I order a birthday cake?", "Do you have gluten free?", "I need a cake today, it's urgent"],
+      "ownerReplies": ["We can! What day is it for?", "Yes, fresh every Thursday"],
+      "urgent": ["urgent", "today", "asap", "emergency", "allergy", "allergic"],
+      "earlier": { "name": "Tom", "need": "Four dozen rolls for Saturday", "at": "7:25 am" }
+    },
+    "dojo": {
+      "label": "Martial arts", "name": "Red Lantern Karate", "owner": "Kenji", "opens": "3pm", "closes": "9pm",
+      "busy": "teaching a class", "ask": "Who's the class for?", "scene": "Kenji is teaching a class",
+      "job": 140, "jobLabel": "a month of classes",
+      "replies": ["My son is 7, is he too young?", "Is there a free trial?", "My kid got hurt in class, it's urgent"],
+      "ownerReplies": ["Seven is perfect. Try Tuesday at 5", "Yes, the first class is free"],
+      "urgent": ["urgent", "hurt", "injured", "emergency", "asap"],
+      "earlier": { "name": "Alana", "need": "Evening adult classes", "at": "3:20 pm" }
+    }
+  },
+  "tones": {
+    "warm": {
+      "label": "Warm", "line": "Like talking across the counter",
+      "open": "Hi, it's {shop}! So sorry we missed you, we're {busy}. {ask} Text back here and {owner} will see it. Reply STOP to opt out.",
+      "closed": "Hi, it's {shop}! We're closed right now and open again at {opens}. {ask} Text back here and {owner} will see it first thing. Reply STOP to opt out."
+    },
+    "short": {
+      "label": "Short", "line": "Says it and gets out of the way",
+      "open": "{shop} here. Sorry we missed your call. {ask} Text us back. Reply STOP to opt out.",
+      "closed": "{shop} here. We're closed, back at {opens}. {ask} Text us now, we'll read it then. Reply STOP to opt out."
+    },
+    "polished": {
+      "label": "Polished", "line": "Calm and a little formal",
+      "open": "Thank you for calling {shop}. We're sorry we couldn't answer. {ask} Reply here and {owner} will respond as soon as possible. Reply STOP to opt out.",
+      "closed": "Thank you for calling {shop}. Our office is closed and reopens at {opens}. {ask} Reply here and {owner} will respond when we open. Reply STOP to opt out."
+    }
+  },
+  "answers": {
+    "gotIt": "Thanks! {owner} has your message and will reply right here.",
+    "urgent": "Got it. We've marked this urgent and sent {owner} a loud alert. If anyone is in danger, call 911.",
+    "stopped": "You won't get any more texts from {shop}. Reply START to undo.",
+    "started": "You're back on. {shop} can text you again.",
+    "help": "{shop}: we text you after a missed call. Reply STOP to opt out, or call us back any time."
+  }
+}

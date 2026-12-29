@@ -14,6 +14,43 @@
   "items": [
     {
       "show": true,
+      "title": "Website builder",
+      "group": "auto",
+      "kind": "Built with a partner",
+      "headline": "An order form goes in, a finished website comes out",
+      "text": "A small business fills in an order. An n8n workflow has Claude write the words, checks them, builds the site and sends back a private preview. My partner runs the order portal; I built the automation and the site builder. The bakery pictured is a made-up demo shop.",
+      "tile": "assets/shot-builder.jpg"
+    },
+    {
+      "show": true,
+      "title": "Review request agent",
+      "group": "auto",
+      "kind": "Built and tested, not launched yet",
+      "headline": "Asks a shop's customers for a Google review",
+      "text": "After a visit, the shop types a first name and an email on their phone. The customer gets one friendly email with the review link and a single reminder. It handles unsubscribes and bad addresses, and sends the owner a monthly count. The shop pictured is made up.",
+      "tile": "assets/shot-reviews.jpg"
+    },
+    {
+      "show": true,
+      "title": "Lots2List",
+      "group": "apps",
+      "kind": "Live app, private",
+      "headline": "Inventory and listings from one phone",
+      "text": "A live inventory and listing app for a family resale business in Utah, built with AI coding tools and automated tests."
+    },
+    {
+      "show": true,
+      "title": "Sprint Tracker",
+      "group": "apps",
+      "kind": "Live, updated as I go",
+      "headline": "My five-week AI automation sprint, in public",
+      "text": "Every goal in the sprint, tracked like a martial arts belt: finish goals to earn stripes, then the next belt. Anyone can follow along; only I can change it.",
+      "tile": "assets/shot-sprint.jpg",
+      "url": "https://koby-sprint.vercel.app",
+      "linkText": "See my progress"
+    },
+    {
+      "show": true,
       "title": "Home server",
       "group": "apps",
       "kind": "Runs every day",

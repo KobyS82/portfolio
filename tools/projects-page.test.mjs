@@ -53,6 +53,14 @@ for (const width of [360, 390, 720, 1366]) {
   });
 }
 
+test('the projects follow the order list, and every name in it is real', async () => {
+  const page = await open('/projects/', 1366);
+  await page.waitForSelector('.card');
+  const titles = await page.locator('.card h3').allInnerTexts();
+  assert.deepEqual(titles.slice(0, more.order.length), more.order);
+  await page.close();
+});
+
 test('every filter has projects and none is lost', async () => {
   const page = await open('/projects/', 1366);
   await page.waitForSelector('.card');

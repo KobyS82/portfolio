@@ -1,8 +1,26 @@
 {
-  "_help": "Words and extra projects for the Everything page. The main projects come from ../content.json by themselves (their \"group\" picks the filter, \"tile\" is an optional picture used only on this page). \"headerPictures\" = the three pictures at the top, last one in front. Add a smaller project: copy a block in \"items\". Add a one-line one: copy a line in \"small\". \"show\": false hides a line on the page, but the file is still public.",
+  "_help": "Words and extra projects for the Everything page. The main projects come from ../content.json by themselves (their \"group\" picks the filter, \"tile\" is an optional picture used only on this page). \"headerPictures\" = the three pictures at the top, last one in front. \"order\" = which projects come first, by title; anything not listed follows after. Add a smaller project: copy a block in \"items\". Add a one-line one: copy a line in \"small\". \"show\": false hides a line on the page, but the file is still public.",
   "title": "Everything I've built",
   "lead": "Automations, apps, websites and games. Tap any project for the full story, or play the ones marked \"Try it\".",
-  "headerPictures": ["assets/shot-bread.jpg", "assets/shot-asteroid.jpg", "assets/shot-missed.jpg"],
+  "headerPictures": ["assets/shot-bots.jpg", "assets/shot-missed.jpg", "assets/shot-lots2list.jpg"],
+  "order": [
+    "Lots2List",
+    "Night bots",
+    "Missed-call text-back",
+    "Website builder",
+    "Lead intake",
+    "WalkForwardEdge",
+    "Chore app",
+    "Home server",
+    "Job Match",
+    "Review request agent",
+    "Inbox triage",
+    "Auction Watch",
+    "Budget app",
+    "AI spend report",
+    "Sprint Tracker",
+    "GMTK Game Jam 2023 entry"
+  ],
   "groups": [
     { "id": "all", "label": "All" },
     { "id": "try", "label": "Try it now" },
@@ -29,14 +47,6 @@
       "headline": "Asks a shop's customers for a Google review",
       "text": "After a visit, the shop types a first name and an email on their phone. The customer gets one friendly email with the review link and a single reminder. It handles unsubscribes and bad addresses, and sends the owner a monthly count. The shop pictured is made up.",
       "tile": "assets/shot-reviews.jpg"
-    },
-    {
-      "show": true,
-      "title": "Lots2List",
-      "group": "apps",
-      "kind": "Live app, private",
-      "headline": "Inventory and listings from one phone",
-      "text": "A live inventory and listing app for a family resale business in Utah, built with AI coding tools and automated tests."
     },
     {
       "show": true,

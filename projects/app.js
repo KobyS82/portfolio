@@ -72,7 +72,9 @@
   closers(demoBox);
 
   const start = (site, more) => {
+    const place = p => { const i = (more.order || []).indexOf(p.title); return i < 0 ? Infinity : i; };
     const all = [...shown(site.projects), ...shown(more.items), ...shown(site.games)]
+      .sort((a, b) => place(a) === place(b) ? 0 : place(a) - place(b))
       .map(p => ({ ...p, id: slug(p.title), usesLabel: site.usesLabel || 'Where a business uses this' }));
     const box = $('detail');
     let filter = 'all';
